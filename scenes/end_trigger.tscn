@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cbb6aqe03wdpv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7oqe"]
+size = Vector2(7, 58)
+
+[node name="End Trigger" type="Area2D" unique_id=1544547944]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=624326509]
+shape = SubResource("RectangleShape2D_s7oqe")

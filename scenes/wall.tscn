@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cko56qvo4vfko"]
+
+[ext_resource type="Script" uid="uid://b0m2sbixp8rd3" path="res://scripts/wall.gd" id="1_2ktk7"]
+[ext_resource type="Texture2D" uid="uid://barq67eed08is" path="res://icon.svg" id="1_wykyb"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s7oqe"]
+normal = Vector2(1, 0)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7oqe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wykyb")
+}],
+"loop": 1,
+"name": &"Moving",
+"speed": 5.0
+}]
+
+[node name="Wall" type="Node2D" unique_id=1202855380]
+script = ExtResource("1_2ktk7")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2075423627]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1339891436]
+shape = SubResource("WorldBoundaryShape2D_s7oqe")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=794085202]
+position = Vector2(-102.99999, -46.500015)
+scale = Vector2(1.59375, 10.2109375)
+sprite_frames = SubResource("SpriteFrames_s7oqe")
+animation = &"Moving"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

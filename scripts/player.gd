@@ -1,0 +1,89 @@
+extends CharacterBody2D
+
+@onready var camera: Camera2D = $Camera2D
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var slide_cast: RayCast2D = $SlideCast
+
+const MAX_SPEED = 1000.0
+const JUMP_VELOCITY = -400.0
+var facing_direction := 1
+var state := "Idle"
+var time_since_jump := 0.0
+var time_since_dash := 0.0
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	
+	time_since_jump += delta
+	time_since_dash += delta
+	
+	if Input.is_action_just_pressed("Jump") and is_on_floor():
+		time_since_jump = 0
+		velocity.y = JUMP_VELOCITY - pow(abs(velocity.x), 0.8)
+		if state == "Slide":
+			state = "Slide Kick"
+	
+	var direction := Input.get_axis("Move Left", "Move Right")
+	if abs(velocity.x) < 50:
+		velocity.x = direction * 50
+	elif abs(velocity.x) < 200:
+		velocity.x += direction
+	if is_on_floor():
+		if Input.is_action_just_pressed("Slide") or (Input.is_action_pressed("Slide") and state != "Slide"):
+			boost(300)
+		
+		if Input.is_action_pressed("Slide") or slide_cast.is_colliding():
+			if not time_since_jump < 0.1:
+				state = "Slide"
+			collision_shape.shape.height = 20
+			collision_shape.position.y = -11
+			velocity.x /= 1.005
+		else:
+			state = ""
+			collision_shape.shape.height = 48
+			collision_shape.position.y = -25
+		
+		if state == "":
+			if direction * velocity.x > 0:
+				velocity.x += direction * 5
+				velocity.x /= 1.01
+				state = "Run"
+			else:
+				state = "Idle"
+				velocity.x /= 1.1
+				velocity.x += direction * 5
+	else:
+		if not (state == "Slide" and Input.is_action_pressed("Slide")):
+			if not direction * velocity.x > 0:
+				velocity.x /= 1.05
+				velocity.x += direction * 2
+			if state != "Slide Kick" and state != "Dive":
+				state = "Jump"
+				if Input.is_action_just_pressed("Slide"):
+					state = "Dive"
+					velocity.y = -50
+					boost(400)
+	
+	velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
+	
+	print(state)
+	move_and_slide()
+	
+	camera.position += (velocity/10 - camera.position)/8
+	animated_sprite.play(state)
+	if state == "Run":
+		animated_sprite.speed_scale = abs(velocity.x / 100)
+	else:
+		animated_sprite.speed_scale = 1
+	
+	if direction:
+		facing_direction = int(direction)
+		animated_sprite.flip_h = direction < 1
+
+func boost(power: int):
+	if facing_direction > 0 and velocity.x < power:
+		velocity.x = power
+	elif facing_direction < 0 and velocity.x > -power:
+		velocity.x = -power
