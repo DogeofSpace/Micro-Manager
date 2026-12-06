@@ -2,6 +2,7 @@ extends Area2D
 
 @onready var player: CharacterBody2D = $/root/Game/Player
 @onready var threats: Node2D = get_parent().find_child("Threats")
+@onready var ui: Control = $/root/Game/UICanvas/UI
 var triggered := false
 
 func _ready() -> void:
@@ -13,6 +14,7 @@ func _on_body_entered(_body: Node2D) -> void:
 	triggered = true
 	threats.set_meta("Enabled", 0)
 	player.find_child("Camera").limit_enabled = false
+	ui.overlay = true
 
 func _process(_delta: float) -> void:
 	if triggered:

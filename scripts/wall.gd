@@ -3,7 +3,7 @@ extends Node2D
 @onready var player: CharacterBody2D = $/root/Game/Player
 
 func _physics_process(_delta: float) -> void:
-	global_position.y = player.global_position.y
+	global_position.y += (player.global_position.y - global_position.y) / 8
 	var dist_to_player := player.global_position.x - global_position.x
 	var move : float = max(pow(abs(dist_to_player) / 32, 0.7), 0.01)
 	if get_parent().get_meta("Enabled") == 1:

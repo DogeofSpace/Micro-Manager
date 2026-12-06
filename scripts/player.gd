@@ -12,8 +12,10 @@ var state := "Idle"
 var time_since_jump := 0.0
 var time_since_dash := 0.0
 var control := true
+var y_frozen := false
 
 func _physics_process(delta: float) -> void:
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
@@ -62,7 +64,7 @@ func _physics_process(delta: float) -> void:
 				velocity.x += direction * 2
 			if state != "Slide Kick" and state != "Dive":
 				state = "Jump"
-				if Input.is_action_just_pressed("Slide"):
+				if Input.is_action_just_pressed("Slide") and control:
 					state = "Dive"
 					velocity.y = -50
 					boost(400)
@@ -70,6 +72,8 @@ func _physics_process(delta: float) -> void:
 	velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
 	velocity.y = min(velocity.y, 1000)
 	#print(state)
+	if y_frozen:
+		velocity.y = 0
 	move_and_slide()
 	
 	camera.position += (velocity/10 - camera.position)/8

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cmneyvf2ivedg" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://1jo7eyjmptkf" path="res://scenes/player.tscn" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://ebia3yvsddsf" path="res://scripts/ui.gd" id="3_lnu2h"]
 
 [node name="Game" type="Node2D" unique_id=667015002]
 script = ExtResource("1_lnu2h")
@@ -10,3 +11,26 @@ script = ExtResource("1_lnu2h")
 
 [node name="Player" parent="." unique_id=194527877 instance=ExtResource("2_yqjtg")]
 position = Vector2(288, 235)
+
+[node name="UICanvas" type="CanvasLayer" parent="." unique_id=575915552]
+
+[node name="UI" type="Control" parent="UICanvas" unique_id=1204157560]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("3_lnu2h")
+
+[node name="DarkOverlay" type="ColorRect" parent="UICanvas/UI" unique_id=1530941825]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
