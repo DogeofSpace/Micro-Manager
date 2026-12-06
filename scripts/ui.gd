@@ -7,6 +7,7 @@ extends Control
 
 var overlay_alp := 0.0
 var overlay = false
+var available_threats := range(1, 4)
 
 func _ready() -> void:
 	death_ui.visible = false
@@ -36,7 +37,11 @@ func show_win_screen():
 	win_ui.visible = true
 	overlay = true
 	for x in range(3):
-		win_ui.get_child(0).find_child("ThreatSelection").add_child(preload("res://scenes/threat_select.tscn").instantiate())
+		var threat_button = preload("res://scenes/threat_select.tscn").instantiate()
+		var button_threat : int = available_threats.pick_random()
+		win_ui.get_child(0).find_child("ThreatSelection").add_child(threat_button)
+		threat_button.set_meta("Threat", button_threat)
+		available_threats.erase(button_threat)
 
 
 func _on_continue_button_button_down() -> void:
