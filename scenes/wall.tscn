@@ -27,8 +27,9 @@ collision_mask = 2
 shape = SubResource("WorldBoundaryShape2D_s7oqe")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=794085202]
-position = Vector2(-102.99999, -46.500015)
-scale = Vector2(1.59375, 10.2109375)
+z_index = 2
+position = Vector2(-75, -46.500015)
+scale = Vector2(1.5625, 10.2109375)
 sprite_frames = SubResource("SpriteFrames_s7oqe")
 animation = &"Moving"
 

@@ -125,6 +125,7 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=194527877]
+z_index = 1
 collision_layer = 2
 script = ExtResource("1_g2els")
 

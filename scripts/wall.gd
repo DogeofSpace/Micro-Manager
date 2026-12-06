@@ -1,11 +1,12 @@
 extends Node2D
 
 @onready var player: CharacterBody2D = $/root/Game/Player
+@onready var threats: Node2D = get_parent()
 
 func _physics_process(_delta: float) -> void:
 	global_position.y += (player.global_position.y - global_position.y) / 8
 	var dist_to_player := player.global_position.x - global_position.x
-	var move : float = max(pow(abs(dist_to_player) / 32, 0.7), 0.01)
+	var move : float = max(pow(abs(dist_to_player) / 32, 0.7), 2)
 	if get_parent().get_meta("Enabled") == 1:
 		global_position.x += move
 	else:
@@ -15,4 +16,5 @@ func _physics_process(_delta: float) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body == player:
-		print("Yeah you dead")
+		player.visible = false
+		player.death()

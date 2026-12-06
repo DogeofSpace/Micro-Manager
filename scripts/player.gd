@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var slide_cast: RayCast2D = $SlideCast
+@onready var ui: Control = $/root/Game/UICanvas/UI
 
 const MAX_SPEED = 1000.0
 const JUMP_VELOCITY = -400.0
@@ -98,3 +99,8 @@ func boost(power: int):
 
 func approach_x(x : float):
 	global_position.x += (x - global_position.x)/30
+
+func death():
+	control = false
+	y_frozen = true
+	ui.overlay = true
