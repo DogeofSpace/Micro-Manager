@@ -21,3 +21,7 @@ func _process(_delta: float) -> void:
 			margin_container.visible = true
 	else:
 		dark_overlay.visible = false
+
+
+func _on_restart_button_button_down() -> void:
+	get_tree().reload_current_scene()

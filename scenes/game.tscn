@@ -167,3 +167,5 @@ text = "RESTART?"
 
 [node name="UIFade" type="AnimationPlayer" parent="UICanvas/UI" unique_id=1164162352]
 libraries/ = SubResource("AnimationLibrary_iywne")
+
+[connection signal="button_down" from="UICanvas/UI/MarginContainer/VBoxContainer/RestartButton" to="UICanvas/UI" method="_on_restart_button_button_down"]

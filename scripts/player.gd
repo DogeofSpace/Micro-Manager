@@ -10,8 +10,7 @@ const MAX_SPEED = 1000.0
 const JUMP_VELOCITY = -400.0
 var facing_direction := 1
 var state := "Idle"
-var time_since_jump := 0.0
-var time_since_dash := 0.0
+var time_since_jump := 999.9
 var control := true
 var y_frozen := false
 
@@ -21,7 +20,6 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	time_since_jump += delta
-	time_since_dash += delta
 	
 	if Input.is_action_just_pressed("Jump") and is_on_floor() and control:
 		time_since_jump = 0

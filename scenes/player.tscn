@@ -136,7 +136,7 @@ shape = SubResource("CapsuleShape2D_s7oqe")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1791585712]
 position = Vector2(0, -29)
 sprite_frames = SubResource("SpriteFrames_s7oqe")
-animation = &"Dive"
+animation = &"Jump"
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1665672127]
 zoom = Vector2(2, 2)
