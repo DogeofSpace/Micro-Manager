@@ -18,6 +18,7 @@ func _process(_delta: float) -> void:
 		dark_overlay.visible = true
 		if not margin_container.visible:
 			ui_fade.play("Death")
+			ui_fade.seek(0)
 			margin_container.visible = true
 	else:
 		dark_overlay.visible = false
