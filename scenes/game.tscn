@@ -193,6 +193,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 2
 script = ExtResource("3_lnu2h")
 
 [node name="DarkOverlay" type="ColorRect" parent="UICanvas/UI" unique_id=1530941825]
@@ -202,16 +203,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
 [node name="DeathUI" type="MarginContainer" parent="UICanvas/UI" unique_id=408757726]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 300
 theme_override_constants/margin_top = 150
 theme_override_constants/margin_right = 300
@@ -219,6 +221,7 @@ theme_override_constants/margin_bottom = 150
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UICanvas/UI/DeathUI" unique_id=503652186]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="DeathMessage" type="Label" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=1150956018]
 layout_mode = 2
@@ -234,6 +237,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.16
+mouse_filter = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_s7oqe")
 
 [node name="RestartButton" type="Button" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=585583747]
@@ -253,6 +257,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 300
 theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 300
@@ -260,6 +265,7 @@ theme_override_constants/margin_bottom = 100
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UICanvas/UI/WinUI" unique_id=561870616]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="WinMessage" type="Label" parent="UICanvas/UI/WinUI/VBoxContainer" unique_id=1808493682]
 layout_mode = 2
@@ -275,6 +281,7 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 1.08
+mouse_filter = 2
 theme_override_constants/separation = 30
 alignment = 1
 
