@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@onready var camera: Camera2D = $Camera2D
+@onready var camera: Camera2D = $Camera
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var slide_cast: RayCast2D = $SlideCast
@@ -11,6 +11,7 @@ var facing_direction := 1
 var state := "Idle"
 var time_since_jump := 0.0
 var time_since_dash := 0.0
+var control := true
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -19,22 +20,22 @@ func _physics_process(delta: float) -> void:
 	time_since_jump += delta
 	time_since_dash += delta
 	
-	if Input.is_action_just_pressed("Jump") and is_on_floor():
+	if Input.is_action_just_pressed("Jump") and is_on_floor() and control:
 		time_since_jump = 0
 		velocity.y = JUMP_VELOCITY - pow(abs(velocity.x), 0.8)
 		if state == "Slide":
 			state = "Slide Kick"
 	
-	var direction := Input.get_axis("Move Left", "Move Right")
+	var direction := Input.get_axis("Move Left", "Move Right") * int(control)
 	if abs(velocity.x) < 50:
 		velocity.x = direction * 50
 	elif abs(velocity.x) < 200:
 		velocity.x += direction
 	if is_on_floor():
-		if Input.is_action_just_pressed("Slide") or (Input.is_action_pressed("Slide") and state != "Slide"):
+		if (Input.is_action_just_pressed("Slide") or (Input.is_action_pressed("Slide") and state != "Slide")) and control:
 			boost(300)
 		
-		if Input.is_action_pressed("Slide") or slide_cast.is_colliding():
+		if (Input.is_action_pressed("Slide") or slide_cast.is_colliding()) and control:
 			if not time_since_jump < 0.1:
 				state = "Slide"
 			collision_shape.shape.height = 20
@@ -67,8 +68,8 @@ func _physics_process(delta: float) -> void:
 					boost(400)
 	
 	velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
-	
-	print(state)
+	velocity.y = min(velocity.y, 1000)
+	#print(state)
 	move_and_slide()
 	
 	camera.position += (velocity/10 - camera.position)/8
@@ -81,9 +82,15 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		facing_direction = int(direction)
 		animated_sprite.flip_h = direction < 1
+	
+	if global_position.y > 1000 and not control:
+		global_position.y -= 128
 
 func boost(power: int):
 	if facing_direction > 0 and velocity.x < power:
 		velocity.x = power
 	elif facing_direction < 0 and velocity.x > -power:
 		velocity.x = -power
+
+func approach_x(x : float):
+	global_position.x += (x - global_position.x)/30
