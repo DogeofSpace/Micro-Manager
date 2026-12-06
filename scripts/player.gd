@@ -101,4 +101,4 @@ func approach_x(x : float):
 func death():
 	control = false
 	y_frozen = true
-	ui.overlay = true
+	ui.show_death_screen()

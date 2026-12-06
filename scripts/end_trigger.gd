@@ -15,6 +15,7 @@ func _on_body_entered(_body: Node2D) -> void:
 	threats.set_meta("Enabled", 0)
 	player.find_child("Camera").limit_enabled = false
 	ui.overlay = true
+	ui.show_win_screen()
 
 func _process(_delta: float) -> void:
 	if triggered:

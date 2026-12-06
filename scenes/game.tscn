@@ -9,13 +9,16 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnu2h"]
 bg_color = Color(0.1254902, 0.1254902, 0.1254902, 0)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhrr"]
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 0)
+
 [sub_resource type="Animation" id="Animation_lnu2h"]
 resource_name = "Death"
 length = 0.8
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("MarginContainer/VBoxContainer/DeathMessage:theme_override_colors/font_color")
+tracks/0/path = NodePath("DeathUI/VBoxContainer/DeathMessage:theme_override_colors/font_color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -27,7 +30,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("MarginContainer/VBoxContainer/RestartButton:theme_override_colors/font_color")
+tracks/1/path = NodePath("DeathUI/VBoxContainer/RestartButton:theme_override_colors/font_color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -39,7 +42,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("MarginContainer/VBoxContainer/RestartButton:theme_override_styles/normal:bg_color")
+tracks/2/path = NodePath("DeathUI/VBoxContainer/RestartButton:theme_override_styles/normal:bg_color")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -54,7 +57,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("MarginContainer/VBoxContainer/DeathMessage:theme_override_colors/font_color")
+tracks/0/path = NodePath("DeathUI/VBoxContainer/DeathMessage:theme_override_colors/font_color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -66,7 +69,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("MarginContainer/VBoxContainer/RestartButton:theme_override_colors/font_color")
+tracks/1/path = NodePath("DeathUI/VBoxContainer/RestartButton:theme_override_colors/font_color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -78,7 +81,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("MarginContainer/VBoxContainer/RestartButton:theme_override_styles/normal:bg_color")
+tracks/2/path = NodePath("DeathUI/VBoxContainer/RestartButton:theme_override_styles/normal:bg_color")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -87,11 +90,87 @@ tracks/2/keys = {
 "update": 0,
 "values": [Color(0.1254902, 0.1254902, 0.1254902, 0)]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WinUI/VBoxContainer/WinMessage:theme_override_colors/font_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_colors/font_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_styles/normal:bg_color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.15686275, 0.15686275, 0.15686275, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_iywne"]
+resource_name = "Win"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WinUI/VBoxContainer/WinMessage:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.73511094),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.73511094),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0), Color(0.8745098, 0.8745098, 0.8745098, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_styles/normal:bg_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.73511094),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.15686275, 0.15686275, 0.15686275, 0), Color(0.15686275, 0.15686275, 0.15686275, 0.67058825)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_iywne"]
 _data = {
 &"Death": SubResource("Animation_lnu2h"),
-&"RESET": SubResource("Animation_lbhrr")
+&"RESET": SubResource("Animation_lbhrr"),
+&"Win": SubResource("Animation_iywne")
 }
 
 [node name="Game" type="Node2D" unique_id=667015002]
@@ -125,7 +204,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0)
 
-[node name="MarginContainer" type="MarginContainer" parent="UICanvas/UI" unique_id=408757726]
+[node name="DeathUI" type="MarginContainer" parent="UICanvas/UI" unique_id=408757726]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -138,10 +217,10 @@ theme_override_constants/margin_top = 150
 theme_override_constants/margin_right = 300
 theme_override_constants/margin_bottom = 150
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UICanvas/UI/MarginContainer" unique_id=503652186]
+[node name="VBoxContainer" type="VBoxContainer" parent="UICanvas/UI/DeathUI" unique_id=503652186]
 layout_mode = 2
 
-[node name="DeathMessage" type="Label" parent="UICanvas/UI/MarginContainer/VBoxContainer" unique_id=1150956018]
+[node name="DeathMessage" type="Label" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=1150956018]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.58
@@ -151,13 +230,13 @@ text = "YOU ARE DEAD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="UICanvas/UI/MarginContainer/VBoxContainer" unique_id=1418288001]
+[node name="HSeparator" type="HSeparator" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=1418288001]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.16
 theme_override_styles/separator = SubResource("StyleBoxEmpty_s7oqe")
 
-[node name="RestartButton" type="Button" parent="UICanvas/UI/MarginContainer/VBoxContainer" unique_id=585583747]
+[node name="RestartButton" type="Button" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=585583747]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
@@ -166,7 +245,53 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_lnu2h")
 text = "RESTART?"
 
+[node name="WinUI" type="MarginContainer" parent="UICanvas/UI" unique_id=197074830]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UICanvas/UI/WinUI" unique_id=561870616]
+layout_mode = 2
+
+[node name="WinMessage" type="Label" parent="UICanvas/UI/WinUI/VBoxContainer" unique_id=1808493682]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_font_sizes/font_size = 65
+text = "PICK YOUR POISON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ThreatSelection" type="HBoxContainer" parent="UICanvas/UI/WinUI/VBoxContainer" unique_id=555913883]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.08
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ContinueButton" type="Button" parent="UICanvas/UI/WinUI/VBoxContainer" unique_id=119347996]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_lbhrr")
+disabled = true
+text = "CONTINUE"
+
 [node name="UIFade" type="AnimationPlayer" parent="UICanvas/UI" unique_id=1164162352]
 libraries/ = SubResource("AnimationLibrary_iywne")
 
-[connection signal="button_down" from="UICanvas/UI/MarginContainer/VBoxContainer/RestartButton" to="UICanvas/UI" method="_on_restart_button_button_down"]
+[connection signal="button_down" from="UICanvas/UI/DeathUI/VBoxContainer/RestartButton" to="UICanvas/UI" method="_on_restart_button_button_down"]
+[connection signal="button_down" from="UICanvas/UI/WinUI/VBoxContainer/ContinueButton" to="UICanvas/UI" method="_on_continue_button_button_down"]

@@ -1,14 +1,15 @@
 extends Control
 
 @onready var dark_overlay: ColorRect = $DarkOverlay
-@onready var margin_container: MarginContainer = $MarginContainer
+@onready var death_ui: MarginContainer = $DeathUI
 @onready var ui_fade: AnimationPlayer = $UIFade
+@onready var win_ui: MarginContainer = $WinUI
 
 var overlay_alp := 0.0
 var overlay = false
 
 func _ready() -> void:
-	margin_container.visible = false
+	death_ui.visible = false
 
 func _process(_delta: float) -> void:
 	
@@ -16,13 +17,27 @@ func _process(_delta: float) -> void:
 	dark_overlay.color.a = overlay_alp
 	if overlay:
 		dark_overlay.visible = true
-		if not margin_container.visible:
-			ui_fade.play("Death")
-			ui_fade.seek(0)
-			margin_container.visible = true
 	else:
 		dark_overlay.visible = false
 
 
 func _on_restart_button_button_down() -> void:
 	get_tree().reload_current_scene()
+
+func show_death_screen():
+	ui_fade.play("Death")
+	ui_fade.seek(0)
+	death_ui.visible = true
+	overlay = true
+
+func show_win_screen():
+	ui_fade.play("Win")
+	ui_fade.seek(0)
+	win_ui.visible = true
+	overlay = true
+	for x in range(3):
+		win_ui.get_child(0).find_child("ThreatSelection").add_child(preload("res://scenes/threat_select.tscn").instantiate())
+
+
+func _on_continue_button_button_down() -> void:
+	pass
