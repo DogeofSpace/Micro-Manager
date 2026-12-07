@@ -5,9 +5,6 @@ extends Area2D
 @onready var ui: Control = $/root/Game/UICanvas/UI
 var triggered := false
 
-func _ready() -> void:
-	threats.set_meta("Enabled", 1)
-
 func _on_body_entered(_body: Node2D) -> void:
 	player.control = false
 	player.state = "Slide Kick"

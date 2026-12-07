@@ -4,10 +4,13 @@ extends Control
 @onready var death_ui: MarginContainer = $DeathUI
 @onready var ui_fade: AnimationPlayer = $UIFade
 @onready var win_ui: MarginContainer = $WinUI
+@onready var continue_button: Button = $WinUI/VBoxContainer/ContinueButton
+@onready var game: Node2D = $/root/Game
 
 var overlay_alp := 0.0
 var overlay = false
 var available_threats := range(1, 4)
+var selected_threat := 0
 
 func _ready() -> void:
 	death_ui.visible = false
@@ -20,6 +23,9 @@ func _process(_delta: float) -> void:
 		dark_overlay.visible = true
 	else:
 		dark_overlay.visible = false
+	
+	if not selected_threat == 0:
+		continue_button.disabled = false
 
 
 func _on_restart_button_button_down() -> void:
@@ -45,4 +51,5 @@ func show_win_screen():
 
 
 func _on_continue_button_button_down() -> void:
-	pass
+	game.current_level += 1
+	game.load_level()
