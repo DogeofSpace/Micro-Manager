@@ -7,11 +7,12 @@ extends Control
 @onready var continue_button: Button = $WinUI/VBoxContainer/ContinueButton
 @onready var game: Node2D = $/root/Game
 @onready var threat_selection: HBoxContainer = $WinUI/VBoxContainer/ThreatSelection
+@onready var win_message: Label = $WinUI/VBoxContainer/WinMessage
 
 var overlay_alp := 0.0
 var overlay = false
 var available_threats := range(1, 7)
-var selected_threat := 0
+var selected_threat := -1
 
 func _ready() -> void:
 	death_ui.visible = false
@@ -25,7 +26,7 @@ func _process(_delta: float) -> void:
 	else:
 		dark_overlay.visible = false
 	
-	if not selected_threat == 0:
+	if selected_threat > -1:
 		continue_button.disabled = false
 
 
@@ -41,9 +42,16 @@ func show_death_screen():
 func show_win_screen():
 	ui_fade.play("Win")
 	ui_fade.seek(0)
-	win_ui.visible = true
+	var buttons : int
+	if game.current_level == 0:
+		win_message.text = "ARE YOU READY?"
+		buttons = 1
+	else:
+		win_message.text = "PICK YOUR POISON"
+		buttons = 3
 	overlay = true
-	for x in range(3):
+	
+	for x in range(buttons):
 		var threat_button = preload("res://scenes/threat_select.tscn").instantiate()
 		threat_selection.add_child(threat_button)
 
@@ -59,9 +67,11 @@ func _on_continue_button_button_down() -> void:
 		if not child.threat_info.idx == selected_threat:
 			available_threats.append(child.threat_info.idx)
 		child.disappearing = true
-	selected_threat = 0
+	selected_threat = -1
 
 func get_new_threat():
 	var button_threat : int = available_threats.pick_random()
+	if game.current_level == 0:
+		button_threat = 0
 	available_threats.erase(button_threat)
 	return load("res://resources/Threat " + str(button_threat) +".tres")

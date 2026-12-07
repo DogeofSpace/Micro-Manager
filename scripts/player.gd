@@ -23,9 +23,12 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Jump") and is_on_floor() and control:
 		time_since_jump = 0
-		velocity.y = JUMP_VELOCITY - pow(abs(velocity.x), 0.8)
-		if state == "Slide":
+		if (state == "Slide") or (state == "Slide Kick"):
 			state = "Slide Kick"
+			velocity.y = JUMP_VELOCITY
+			velocity.x *= 1.1
+		else:
+			velocity.y = JUMP_VELOCITY - pow(abs(velocity.x), 0.8)
 	
 	var direction := Input.get_axis("Move Left", "Move Right") * int(control)
 	if abs(velocity.x) < 50:
@@ -48,7 +51,7 @@ func _physics_process(delta: float) -> void:
 			collision_shape.position.y = -25
 		
 		if state == "":
-			if direction * velocity.x > 0:
+			if direction * velocity.x > 0 and abs(velocity.x) > 50:
 				velocity.x += direction * 5
 				velocity.x /= 1.01
 				state = "Run"

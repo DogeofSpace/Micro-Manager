@@ -3,6 +3,13 @@
 [ext_resource type="Script" uid="uid://bqseja4yvab2" path="res://scripts/threat_select.gd" id="1_7dd75"]
 [ext_resource type="Texture2D" uid="uid://barq67eed08is" path="res://icon.svg" id="1_jslyf"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnu2h"]
+bg_color = Color(0.19215687, 0.19215687, 0.19215687, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="ThreatSelect" type="Button" unique_id=1815005224]
 custom_minimum_size = Vector2(150, 150)
 custom_maximum_size = Vector2(150, 150)
@@ -48,6 +55,7 @@ offset_left = -200.0
 offset_top = 12.0
 offset_right = 200.0
 offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lnu2h")
 
 [node name="MarginContainer" type="MarginContainer" parent="Tooltip" unique_id=209253277]
 layout_mode = 2
