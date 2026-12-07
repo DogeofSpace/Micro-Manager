@@ -9,7 +9,7 @@ func _physics_process(_delta: float) -> void:
 	var move : float = max(pow(abs(dist_to_player) / 32, 0.7), 2)
 	if get_parent().get_meta("Enabled") == 1:
 		global_position.x += move
-	else:
+	elif not player.control:
 		global_position.x -= move
 
 
