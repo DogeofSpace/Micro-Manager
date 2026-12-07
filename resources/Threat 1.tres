@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ThreatInfo" format=3 uid="uid://bsqhgf4u3sfcx"]
+
+[ext_resource type="Script" uid="uid://cbedtbj38m61h" path="res://scripts/threat_info.gd" id="1_0tikl"]
+[ext_resource type="Texture2D" uid="uid://dqvo4sed6b67n" path="res://assets/Game Jam Threat Icons.png" id="2_amjjm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hots"]
+atlas = ExtResource("2_amjjm")
+region = Rect2(32, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_0tikl")
+idx = 1
+name = "Mines"
+texture = SubResource("AtlasTexture_2hots")
+description = "Bombs will appear. Destroy them before they explode."
+metadata/_custom_type_script = "uid://cbedtbj38m61h"

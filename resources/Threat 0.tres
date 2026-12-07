@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ThreatInfo" format=3 uid="uid://cwx5vhggiaqrq"]
+
+[ext_resource type="Script" uid="uid://cbedtbj38m61h" path="res://scripts/threat_info.gd" id="1_4t6b0"]
+[ext_resource type="Texture2D" uid="uid://dqvo4sed6b67n" path="res://assets/Game Jam Threat Icons.png" id="2_2hots"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hots"]
+atlas = ExtResource("2_2hots")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_4t6b0")
+name = "The Glitch"
+texture = SubResource("AtlasTexture_2hots")
+description = "A moving mass of... something? Don't let it consume you. It moves faster the further away you are."
+metadata/_custom_type_script = "uid://cbedtbj38m61h"

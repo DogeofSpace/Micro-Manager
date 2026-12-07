@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ThreatInfo" format=3 uid="uid://cu3qhugs7qqr7"]
+
+[ext_resource type="Script" uid="uid://cbedtbj38m61h" path="res://scripts/threat_info.gd" id="1_i18ff"]
+[ext_resource type="Texture2D" uid="uid://dqvo4sed6b67n" path="res://assets/Game Jam Threat Icons.png" id="2_qgfse"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hots"]
+atlas = ExtResource("2_qgfse")
+region = Rect2(64, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_i18ff")
+idx = 2
+name = "Patience"
+texture = SubResource("AtlasTexture_2hots")
+description = "When it appears, watch the clock. Only press when it tells you it's time."
+metadata/_custom_type_script = "uid://cbedtbj38m61h"

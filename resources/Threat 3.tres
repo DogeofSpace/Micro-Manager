@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ThreatInfo" format=3 uid="uid://1qc71b7u01tt"]
+
+[ext_resource type="Script" uid="uid://cbedtbj38m61h" path="res://scripts/threat_info.gd" id="1_na56q"]
+[ext_resource type="Texture2D" uid="uid://dqvo4sed6b67n" path="res://assets/Game Jam Threat Icons.png" id="2_d8uvu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hots"]
+atlas = ExtResource("2_d8uvu")
+region = Rect2(0, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_na56q")
+idx = 3
+name = "Remember"
+texture = SubResource("AtlasTexture_2hots")
+description = "Watch how it flashes closely. Repeat its order before it's too late."
+metadata/_custom_type_script = "uid://cbedtbj38m61h"

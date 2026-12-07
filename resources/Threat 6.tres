@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ThreatInfo" format=3 uid="uid://bffnxhn2amlu4"]
+
+[ext_resource type="Script" uid="uid://cbedtbj38m61h" path="res://scripts/threat_info.gd" id="1_1alvj"]
+[ext_resource type="Texture2D" uid="uid://dqvo4sed6b67n" path="res://assets/Game Jam Threat Icons.png" id="2_1tf2l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hots"]
+atlas = ExtResource("2_1tf2l")
+region = Rect2(0, 64, 32, 32)
+
+[resource]
+script = ExtResource("1_1alvj")
+idx = 6
+name = "Warning"
+texture = SubResource("AtlasTexture_2hots")
+description = "Although it looks like a minor inconvenience at first, you must remove it quickly before time runs out."
+metadata/_custom_type_script = "uid://cbedtbj38m61h"

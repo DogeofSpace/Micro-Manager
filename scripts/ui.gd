@@ -10,7 +10,7 @@ extends Control
 
 var overlay_alp := 0.0
 var overlay = false
-var available_threats := range(1, 4)
+var available_threats := range(1, 8)
 var selected_threat := 0
 
 func _ready() -> void:

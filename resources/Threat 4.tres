@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ThreatInfo" format=3 uid="uid://usm71450j6hm"]
+
+[ext_resource type="Script" uid="uid://cbedtbj38m61h" path="res://scripts/threat_info.gd" id="1_mtp8j"]
+[ext_resource type="Texture2D" uid="uid://dqvo4sed6b67n" path="res://assets/Game Jam Threat Icons.png" id="2_ka4pg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hots"]
+atlas = ExtResource("2_ka4pg")
+region = Rect2(32, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_mtp8j")
+idx = 4
+name = "Heat Sink"
+texture = SubResource("AtlasTexture_2hots")
+description = "It sits there, silently. Don't forget to keep the gauge low."
+metadata/_custom_type_script = "uid://cbedtbj38m61h"
