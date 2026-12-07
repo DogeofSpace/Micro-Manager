@@ -14,6 +14,11 @@ const margin_cont_consts := [
 
 @onready var ui: Control = $/root/Game/UICanvas/UI
 @onready var margin_container: MarginContainer = $MarginContainer
+@onready var sprite: TextureRect = $MarginContainer/Sprite
+@onready var threat_info : Resource = ui.get_new_threat()
+
+func _ready() -> void:
+	sprite.texture = threat_info.texture
 
 
 func _process(_delta: float) -> void:
@@ -27,7 +32,7 @@ func _process(_delta: float) -> void:
 	for constant in margin_cont_consts:
 		margin_container.add_theme_constant_override(constant, int(current_size * 20.0))
 	custom_maximum_size = custom_minimum_size
-	button_pressed = (ui.selected_threat == get_meta("Threat"))
+	button_pressed = (ui.selected_threat == threat_info.idx)
 	
 	if disappearing:
 		return
@@ -35,17 +40,17 @@ func _process(_delta: float) -> void:
 	if hover == true:
 		target_size = 1.2
 	else:
-		if ui.selected_threat != get_meta("Threat"):
+		if ui.selected_threat != threat_info.idx:
 			target_size = 1.0
 		else:
 			target_size = 1.2
 
 func _on_mouse_entered() -> void:
 	hover = true
-	print (get_meta("Threat"))
+	print (threat_info.idx)
 
 func _on_mouse_exited() -> void:
 	hover = false
 
 func _on_button_down() -> void:
-	ui.selected_threat = get_meta("Threat")
+	ui.selected_threat = threat_info.idx

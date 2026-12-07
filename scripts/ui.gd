@@ -10,7 +10,7 @@ extends Control
 
 var overlay_alp := 0.0
 var overlay = false
-var available_threats := range(1, 8)
+var available_threats := range(1, 7)
 var selected_threat := 0
 
 func _ready() -> void:
@@ -45,10 +45,7 @@ func show_win_screen():
 	overlay = true
 	for x in range(3):
 		var threat_button = preload("res://scenes/threat_select.tscn").instantiate()
-		var button_threat : int = available_threats.pick_random()
 		threat_selection.add_child(threat_button)
-		threat_button.set_meta("Threat", button_threat)
-		available_threats.erase(button_threat)
 
 
 func _on_continue_button_button_down() -> void:
@@ -59,7 +56,12 @@ func _on_continue_button_button_down() -> void:
 	overlay = false
 	continue_button.disabled = true
 	for child in threat_selection.get_children():
-		if not child.get_meta("Threat") == selected_threat:
-			available_threats.append(child.get_meta("Threat"))
+		if not child.threat_info.idx == selected_threat:
+			available_threats.append(child.threat_info.idx)
 		child.disappearing = true
 	selected_threat = 0
+
+func get_new_threat():
+	var button_threat : int = available_threats.pick_random()
+	available_threats.erase(button_threat)
+	return load("res://resources/Threat " + str(button_threat) +".tres")
