@@ -16,9 +16,15 @@ const margin_cont_consts := [
 @onready var margin_container: MarginContainer = $MarginContainer
 @onready var sprite: TextureRect = $MarginContainer/Sprite
 @onready var threat_info : Resource = ui.get_new_threat()
+@onready var tooltip: PanelContainer = $Tooltip
+@onready var threat_name: Label = $Tooltip/MarginContainer/VBoxContainer/Name
+@onready var description: RichTextLabel = $Tooltip/MarginContainer/VBoxContainer/Description
 
 func _ready() -> void:
 	sprite.texture = threat_info.texture
+	threat_name.text = threat_info.name
+	description.text = threat_info.description
+	tooltip.visible = false
 
 
 func _process(_delta: float) -> void:
@@ -47,10 +53,11 @@ func _process(_delta: float) -> void:
 
 func _on_mouse_entered() -> void:
 	hover = true
-	print (threat_info.idx)
+	tooltip.visible = true
 
 func _on_mouse_exited() -> void:
 	hover = false
+	tooltip.visible = false
 
 func _on_button_down() -> void:
 	ui.selected_threat = threat_info.idx
