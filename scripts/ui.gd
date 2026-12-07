@@ -6,6 +6,7 @@ extends Control
 @onready var win_ui: MarginContainer = $WinUI
 @onready var continue_button: Button = $WinUI/VBoxContainer/ContinueButton
 @onready var game: Node2D = $/root/Game
+@onready var threat_selection: HBoxContainer = $WinUI/VBoxContainer/ThreatSelection
 
 var overlay_alp := 0.0
 var overlay = false
@@ -45,7 +46,7 @@ func show_win_screen():
 	for x in range(3):
 		var threat_button = preload("res://scenes/threat_select.tscn").instantiate()
 		var button_threat : int = available_threats.pick_random()
-		win_ui.get_child(0).find_child("ThreatSelection").add_child(threat_button)
+		threat_selection.add_child(threat_button)
 		threat_button.set_meta("Threat", button_threat)
 		available_threats.erase(button_threat)
 
@@ -53,3 +54,8 @@ func show_win_screen():
 func _on_continue_button_button_down() -> void:
 	game.current_level += 1
 	game.load_level()
+	ui_fade.play_backwards("Win")
+	overlay = false
+	continue_button.disabled = true
+	for child in threat_selection.get_children():
+		child.disappearing = true
