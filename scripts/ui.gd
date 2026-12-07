@@ -53,9 +53,13 @@ func show_win_screen():
 
 func _on_continue_button_button_down() -> void:
 	game.current_level += 1
+	game.current_threats.append(selected_threat)
 	game.load_level()
 	ui_fade.play_backwards("Win")
 	overlay = false
 	continue_button.disabled = true
 	for child in threat_selection.get_children():
+		if not child.get_meta("Threat") == selected_threat:
+			available_threats.append(child.get_meta("Threat"))
 		child.disappearing = true
+	selected_threat = 0

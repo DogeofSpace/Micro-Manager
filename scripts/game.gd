@@ -8,6 +8,9 @@ var levels := [
 	preload("res://scenes/levels/level_1.tscn"),
 	preload("res://scenes/levels/level_2.tscn"),
 ]
+var current_threats := [
+	
+]
 
 func _ready() -> void:
 	load_level()
@@ -19,3 +22,4 @@ func load_level():
 	level.get_child(0).find_child("Threats").set_meta("Enabled", 0)
 	player.global_position = level.get_child(0).find_child("SpawnPoint").global_position
 	player.control = 1
+	player.camera.limit_enabled = true

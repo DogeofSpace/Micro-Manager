@@ -10,7 +10,7 @@ func _on_body_entered(_body: Node2D) -> void:
 	player.state = "Slide Kick"
 	triggered = true
 	threats.set_meta("Enabled", 0)
-	player.find_child("Camera").limit_enabled = false
+	player.camera.limit_enabled = false
 	ui.overlay = true
 	ui.show_win_screen()
 

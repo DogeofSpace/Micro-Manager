@@ -10,3 +10,5 @@ func _on_body_entered(body: Node2D) -> void:
 func _process(_delta: float) -> void:
 	if get_parent().get_meta("Enabled") != 1:
 		get_child(0).disabled = true
+	else:
+		get_child(0).disabled = false
