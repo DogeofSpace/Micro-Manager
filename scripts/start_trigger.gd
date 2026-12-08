@@ -5,6 +5,6 @@ extends Area2D
 
 func _on_body_entered(_body: Node2D) -> void:
 	threats.set_meta("Enabled", 1)
-	threat_handler = threats.find_child("ThreatHandler")
+	threat_handler = threats.find_child("ThreatHandler", true, false)
 	if threat_handler:
 		threat_handler.start_threat_arrival()

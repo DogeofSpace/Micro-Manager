@@ -77,4 +77,6 @@ func get_new_threat():
 	if game.current_level == 0:
 		button_threat = 0
 	available_threats.erase(button_threat)
-	return load("res://resources/Threat " + str(button_threat) +".tres")
+	if button_threat == 0:
+		return load("res://resources/Threat " + str(button_threat) +".tres")
+	return load("res://resources/Threat " + "1" +".tres")

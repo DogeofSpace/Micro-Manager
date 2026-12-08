@@ -12,6 +12,10 @@ var levels := [
 	preload("res://scenes/levels/level_4.tscn"),
 	preload("res://scenes/levels/level_5.tscn"),
 ]
+
+var threats := [
+	preload("res://scenes/threats/mines.tscn")
+]
 var current_threats := [
 	
 ]
@@ -26,6 +30,10 @@ func load_level():
 	var level_threats_node := level.get_child(0).find_child("Threats")
 	level_threats_node.set_meta("Enabled", 0)
 	level_threats_node.add_child(preload("res://scenes/threat_handler.tscn").instantiate())
+	for threat in current_threats:
+		if threat == 0:
+			continue
+		level_threats_node.add_child(threats[threat-1].instantiate())
 	player.global_position = level.get_child(0).find_child("SpawnPoint").global_position
 	player.control = 1
 	player.camera.limit_enabled = true

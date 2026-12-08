@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bm4yn1hj4dx32"]
+
+[ext_resource type="Script" uid="uid://dp7d7hnspp7b8" path="res://scripts/mines.gd" id="1_o6kns"]
+
+[node name="Mines" type="Node2D" unique_id=1093200298]
+script = ExtResource("1_o6kns")
+
+[node name="Timer" type="Timer" parent="." unique_id=100269496]
+wait_time = 0.2

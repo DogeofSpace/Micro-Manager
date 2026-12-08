@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://c67rj3f4ybhvp"]
+
+[ext_resource type="Script" uid="uid://1bfvvai08hwd" path="res://scripts/mine_instance.gd" id="1_ufa5x"]
+[ext_resource type="Texture2D" uid="uid://cgm13r01g08vd" path="res://assets/Mine.png" id="2_ufa5x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qna2e"]
+atlas = ExtResource("2_ufa5x")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x12n4"]
+atlas = ExtResource("2_ufa5x")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hc6t"]
+atlas = ExtResource("2_ufa5x")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7oqe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qna2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x12n4")
+}],
+"loop": 1,
+"name": &"Detonating",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hc6t")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s7oqe"]
+radius = 125.14392
+
+[node name="MineInstance" type="Node2D" unique_id=811178263]
+z_index = -1
+script = ExtResource("1_ufa5x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=558768105]
+scale = Vector2(4.36, 4.36)
+sprite_frames = SubResource("SpriteFrames_s7oqe")
+animation = &"Detonating"
+frame_progress = 0.52686626
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1746812284]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1172016665]
+shape = SubResource("CircleShape2D_s7oqe")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
