@@ -3,6 +3,7 @@ extends Node2D
 @onready var visuals: Node2D = $Visuals
 @onready var amber_ray: Line2D = $AmberRay
 @onready var battery: AnimatedSprite2D = $Visuals/Battery
+@onready var face: AnimatedSprite2D = $Visuals/Face
 
 var attached := false
 var target_pos := Vector2()
@@ -11,9 +12,22 @@ var hover := false
 var port_hover := true
 var energy := 7
 var time_to_charge := 1.0
+var state := "Eepy"
+var time_since_shoot := 999.9
+var time_since_awake := 999.9
 
 func _process(delta: float) -> void:
+	
+	time_since_awake += delta
+	time_since_shoot += delta
+	
 	if attached:
+		if time_since_awake < 0.3:
+			state = "Awake"
+		elif energy:
+			state = "Idle"
+		else:
+			state = "Eepy"
 		var mouse_pos = get_viewport().get_mouse_position()
 		target_pos.x = 104
 		target_pos.y = mouse_pos.y/3 + 300
@@ -40,30 +54,41 @@ func _process(delta: float) -> void:
 		else:
 			target_size = 1.0
 		
-		
 		if time_to_charge <= 0:
 			if energy < 7:
 				energy += 1
 				time_to_charge = 1.0
 		else:
 			time_to_charge -= delta
+		
+		if energy < 7:
+			state = "Eepy"
+		else:
+			state = "Idle"
+	
+	if time_since_shoot < 0.15:
+		state = "Attack"
 	
 	battery.play(str(energy))
 	
 	if hover and Input.is_action_just_pressed("Interact") and not attached:
 		attached = true
+		if energy < 7:
+			time_since_awake = 0.0
 	elif attached and port_hover and Input.is_action_just_pressed("Interact"):
 		attached = false
 		time_to_charge = 1.0
 	
 	position += (target_pos - position) / 8
 	visuals.scale += ((Vector2.ONE * target_size) - visuals.scale) / 8
+	face.play(state)
+	
 
 func shoot():
 	if not energy:
 		return
 	
-	print("Pew!")
+	time_since_shoot = 0.0
 	energy -= 1
 	amber_ray.default_color.s = 0.01
 	amber_ray.width = 20
