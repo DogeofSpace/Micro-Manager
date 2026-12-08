@@ -1,19 +1,34 @@
 extends Node2D
 
 @onready var visuals: Node2D = $Visuals
+@onready var amber_ray: Line2D = $AmberRay
 
 var attached := false
 var target_pos := Vector2()
 var target_size := 1.0
 var hover := false
 var port_hover := true
+var energy := 7
 
 func _process(_delta: float) -> void:
 	if attached:
+		var mouse_pos = get_viewport().get_mouse_position()
 		target_pos.x = 104
-		target_pos.y = get_viewport().get_mouse_position().y/3 + 300
+		target_pos.y = mouse_pos.y/3 + 300
 		target_size = 1.0
+		if not port_hover:
+			var ray_points := amber_ray.points
+			amber_ray.visible = true
+			ray_points[1] = mouse_pos - position
+			amber_ray.points = ray_points
+			amber_ray.default_color.s += (0.85 - amber_ray.default_color.s)/20
+			amber_ray.width += (10 - amber_ray.width)/20
+			if Input.is_action_just_pressed("Interact"):
+				shoot()
+		else:
+			amber_ray.visible = false
 	else:
+		amber_ray.visible = false
 		target_pos = Vector2.ONE * 104
 		if hover:
 			target_size = 1.1
@@ -27,6 +42,16 @@ func _process(_delta: float) -> void:
 	
 	position += (target_pos - position) / 8
 	visuals.scale += ((Vector2.ONE * target_size) - visuals.scale) / 8
+
+func shoot():
+	if not energy:
+		return
+	
+	print("Pew!")
+	energy -= 1
+	amber_ray.default_color.s = 0.01
+	amber_ray.width = 20
+
 
 
 func _on_area_mouse_entered() -> void:
