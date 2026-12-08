@@ -1,16 +1,39 @@
 [gd_scene format=3 uid="uid://cko56qvo4vfko"]
 
 [ext_resource type="Script" uid="uid://b0m2sbixp8rd3" path="res://scripts/wall.gd" id="1_2ktk7"]
-[ext_resource type="Texture2D" uid="uid://barq67eed08is" path="res://icon.svg" id="1_wykyb"]
+[ext_resource type="Texture2D" uid="uid://cjp6n1wlfbbod" path="res://assets/The Glitch.png" id="2_2ktk7"]
+[ext_resource type="Shader" uid="uid://cpoh4u8m17e18" path="res://shaders/wall.gdshader" id="2_e00m8"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s7oqe"]
 normal = Vector2(1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2ktk7"]
+shader = ExtResource("2_e00m8")
+shader_parameter/offset = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e00m8"]
+atlas = ExtResource("2_2ktk7")
+region = Rect2(0, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdtm6"]
+atlas = ExtResource("2_2ktk7")
+region = Rect2(64, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5nbe"]
+atlas = ExtResource("2_2ktk7")
+region = Rect2(128, 0, 64, 128)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s7oqe"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_wykyb")
+"texture": SubResource("AtlasTexture_e00m8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdtm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5nbe")
 }],
 "loop": 1,
 "name": &"Moving",
@@ -28,9 +51,11 @@ shape = SubResource("WorldBoundaryShape2D_s7oqe")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=794085202]
 z_index = 2
-position = Vector2(-75, -46.500015)
-scale = Vector2(1.5625, 10.2109375)
+material = SubResource("ShaderMaterial_2ktk7")
+position = Vector2(-39.000004, -3)
+scale = Vector2(3, 18)
 sprite_frames = SubResource("SpriteFrames_s7oqe")
 animation = &"Moving"
+autoplay = "Moving"
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

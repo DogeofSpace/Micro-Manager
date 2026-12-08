@@ -14,7 +14,8 @@ var levels := [
 ]
 
 var threats := [
-	preload("res://scenes/threats/mines.tscn")
+	preload("res://scenes/threats/mines.tscn"),
+	preload("res://scenes/threats/patience.tscn")
 ]
 var current_threats := [
 	
