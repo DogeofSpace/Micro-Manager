@@ -445,7 +445,6 @@ script = ExtResource("1_lnu2h")
 [node name="Level" type="Node2D" parent="." unique_id=1261881561]
 
 [node name="Player" parent="." unique_id=194527877 instance=ExtResource("2_yqjtg")]
-position = Vector2(288, 235)
 
 [node name="UICanvas" type="CanvasLayer" parent="." unique_id=575915552]
 
@@ -473,6 +472,7 @@ offset_bottom = 168.0
 mouse_filter = 2
 
 [node name="PortSprite" type="TextureRect" parent="UICanvas/UI/AMBERPort" unique_id=1953712218]
+visible = false
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 0
 offset_right = 40.0
@@ -598,6 +598,7 @@ text = "CONTINUE"
 libraries/ = SubResource("AnimationLibrary_iywne")
 
 [node name="AMBER" type="Node2D" parent="UICanvas/UI" unique_id=1374919622]
+visible = false
 position = Vector2(104, 104)
 script = ExtResource("5_iywne")
 

@@ -23,7 +23,9 @@ func load_level():
 	if level.get_child_count():
 		level.remove_child(level.get_child(0))
 	level.add_child(levels.get(current_level).instantiate())
-	level.get_child(0).find_child("Threats").set_meta("Enabled", 0)
+	var level_threats_node := level.get_child(0).find_child("Threats")
+	level_threats_node.set_meta("Enabled", 0)
+	level_threats_node.add_child(preload("res://scenes/threat_handler.tscn").instantiate())
 	player.global_position = level.get_child(0).find_child("SpawnPoint").global_position
 	player.control = 1
 	player.camera.limit_enabled = true

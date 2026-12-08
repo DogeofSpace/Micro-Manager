@@ -71,7 +71,7 @@ func _physics_process(delta: float) -> void:
 					boost(400)
 	
 	if state == "Dive":
-		set_hit_norm()
+		set_hit_smol()
 	velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
 	velocity.y = min(velocity.y, 1000)
 	#print(state)

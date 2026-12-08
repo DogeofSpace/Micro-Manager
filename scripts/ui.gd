@@ -39,6 +39,7 @@ func show_death_screen():
 	ui_fade.seek(0)
 	death_ui.visible = true
 	overlay = true
+	amber.disable()
 
 func show_win_screen():
 	ui_fade.play("Win")

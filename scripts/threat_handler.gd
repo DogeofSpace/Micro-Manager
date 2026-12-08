@@ -1,0 +1,27 @@
+extends Node
+
+@onready var threats := get_parent()
+@onready var game: Node2D = $/root/Game
+var time_til_threat := 999.9
+const threat_names := [
+	"Mines",
+	"Patience",
+	"Remember",
+	"Heat Sink",
+	"Keypad",
+	"Warning"
+]
+
+func _process(delta: float) -> void:
+	if not threats.get_meta("Enabled"):
+		return
+	
+	if time_til_threat > 0:
+		time_til_threat -= delta
+	elif game.current_threats:
+		var threat_to_activate = game.current_threats.pick_random()
+		threats.find_child(threat_names[threat_to_activate]).activate()
+		time_til_threat = randf_range(5, 15) / (game.current_threats.size() ^ 1.2)
+
+func start_threat_arrival():
+	time_til_threat = 5.0
