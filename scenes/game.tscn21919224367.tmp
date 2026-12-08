@@ -1,0 +1,636 @@
+[gd_scene format=3 uid="uid://dsv1yaispraxf"]
+
+[ext_resource type="Script" uid="uid://cmneyvf2ivedg" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://1jo7eyjmptkf" path="res://scenes/player.tscn" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://ebia3yvsddsf" path="res://scripts/ui.gd" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://cxt0gi46yjyb" path="res://assets/AMBER.png" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://c586pg61j48et" path="res://scripts/amber.gd" id="5_iywne"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7oqe"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_troyc"]
+size = Vector2(124, 124)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s7oqe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnu2h"]
+bg_color = Color(0.1254902, 0.1254902, 0.1254902, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhrr"]
+bg_color = Color(0.15686275, 0.15686275, 0.15686275, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iywne"]
+bg_color = Color(0.1663743, 0.16637433, 0.1663742, 0.3372549)
+
+[sub_resource type="Animation" id="Animation_lnu2h"]
+resource_name = "Death"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DeathUI/VBoxContainer/DeathMessage:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DeathUI/VBoxContainer/RestartButton:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0), Color(0.8745098, 0.8745098, 0.8745098, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DeathUI/VBoxContainer/RestartButton:theme_override_styles/normal:bg_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.15686275, 0.15686275, 0.15686275, 0), Color(0.1254902, 0.1254902, 0.1254902, 0.6745098)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("DeathUI:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.03333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_lbhrr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DeathUI/VBoxContainer/DeathMessage:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DeathUI/VBoxContainer/RestartButton:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DeathUI/VBoxContainer/RestartButton:theme_override_styles/normal:bg_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.1254902, 0.1254902, 0.1254902, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WinUI/VBoxContainer/WinMessage:theme_override_colors/font_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_colors/font_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_styles/normal:bg_color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.15686275, 0.15686275, 0.15686275, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("DeathUI:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("WinUI:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_styles/disabled:bg_color")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.1663743, 0.16637433, 0.1663742, 0.3372549)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_colors/font_disabled_color")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0.5019608)]
+}
+
+[sub_resource type="Animation" id="Animation_iywne"]
+resource_name = "Win"
+length = 0.76666665
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WinUI/VBoxContainer/WinMessage:theme_override_colors/font_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.73511094),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.73511094),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0), Color(0.8745098, 0.8745098, 0.8745098, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_styles/normal:bg_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.73511094),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.15686275, 0.15686275, 0.15686275, 0), Color(0.15686275, 0.15686275, 0.15686275, 0.67058825)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("WinUI:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.03333336),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_styles/disabled:bg_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.16470589, 0.16470589, 0.16470589, 0), Color(0.1663743, 0.16637433, 0.1663742, 0.3372549)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("WinUI/VBoxContainer/ContinueButton:theme_override_colors/font_disabled_color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.76666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.8745098, 0.8745098, 0.8745098, 0), Color(0.8745098, 0.8745098, 0.8745098, 0.5019608)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iywne"]
+_data = {
+&"Death": SubResource("Animation_lnu2h"),
+&"RESET": SubResource("Animation_lbhrr"),
+&"Win": SubResource("Animation_iywne")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fydh"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbhrr"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iywne"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p57ef"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(64, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5sy4"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7oqe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbhrr")
+}],
+"loop": 1,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iywne")
+}],
+"loop": 1,
+"name": &"Awake",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p57ef")
+}],
+"loop": 1,
+"name": &"Eepy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5sy4")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gee14"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tnpc"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtaks"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvpfn"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dinhu"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvuet"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trtic"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir15t"]
+atlas = ExtResource("4_lbhrr")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7fydh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gee14")
+}],
+"loop": 1,
+"name": &"0",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tnpc")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtaks")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvpfn")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dinhu")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvuet")
+}],
+"loop": 1,
+"name": &"5",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trtic")
+}],
+"loop": 1,
+"name": &"6",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ir15t")
+}],
+"loop": 1,
+"name": &"7",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7fydh"]
+size = Vector2(96, 96)
+
+[node name="Game" type="Node2D" unique_id=667015002]
+script = ExtResource("1_lnu2h")
+
+[node name="Level" type="Node2D" parent="." unique_id=1261881561]
+
+[node name="Player" parent="." unique_id=194527877 instance=ExtResource("2_yqjtg")]
+position = Vector2(288, 235)
+
+[node name="UICanvas" type="CanvasLayer" parent="." unique_id=575915552]
+
+[node name="UI" type="Control" parent="UICanvas" unique_id=1204157560]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("3_lnu2h")
+
+[node name="AMBERPort" type="Control" parent="UICanvas/UI" unique_id=2088541828]
+z_index = -2
+custom_minimum_size = Vector2(128, 128)
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 168.0
+offset_bottom = 168.0
+mouse_filter = 2
+
+[node name="PortSprite" type="TextureRect" parent="UICanvas/UI/AMBERPort" unique_id=1953712218]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("AtlasTexture_s7oqe")
+expand_mode = 1
+
+[node name="PortArea" type="Area2D" parent="UICanvas/UI/AMBERPort" unique_id=2036404799]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UICanvas/UI/AMBERPort/PortArea" unique_id=225666686]
+position = Vector2(64, 64)
+shape = SubResource("RectangleShape2D_troyc")
+
+[node name="DarkOverlay" type="ColorRect" parent="UICanvas/UI" unique_id=1530941825]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="DeathUI" type="MarginContainer" parent="UICanvas/UI" unique_id=408757726]
+visible = false
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 150
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 150
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UICanvas/UI/DeathUI" unique_id=503652186]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DeathMessage" type="Label" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=1150956018]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.58
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_font_sizes/font_size = 80
+text = "YOU ARE DEAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=1418288001]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.16
+mouse_filter = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_s7oqe")
+
+[node name="RestartButton" type="Button" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=585583747]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_lnu2h")
+text = "RESTART?"
+
+[node name="WinUI" type="MarginContainer" parent="UICanvas/UI" unique_id=197074830]
+visible = false
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 300
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 300
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UICanvas/UI/WinUI" unique_id=561870616]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="WinMessage" type="Label" parent="UICanvas/UI/WinUI/VBoxContainer" unique_id=1808493682]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_font_sizes/font_size = 65
+text = "PICK YOUR POISON"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ThreatSelection" type="HBoxContainer" parent="UICanvas/UI/WinUI/VBoxContainer" unique_id=555913883]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.08
+mouse_filter = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ContinueButton" type="Button" parent="UICanvas/UI/WinUI/VBoxContainer" unique_id=119347996]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_colors/font_disabled_color = Color(0.8745098, 0.8745098, 0.8745098, 0.5019608)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_lbhrr")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_iywne")
+disabled = true
+text = "CONTINUE"
+
+[node name="UIFade" type="AnimationPlayer" parent="UICanvas/UI" unique_id=1164162352]
+libraries/ = SubResource("AnimationLibrary_iywne")
+
+[node name="AMBER" type="Node2D" parent="UICanvas/UI" unique_id=1374919622]
+position = Vector2(104, 104)
+script = ExtResource("5_iywne")
+
+[node name="Visuals" type="Node2D" parent="UICanvas/UI/AMBER" unique_id=2030998132]
+
+[node name="Body" type="Sprite2D" parent="UICanvas/UI/AMBER/Visuals" unique_id=301247646]
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_7fydh")
+
+[node name="Face" type="AnimatedSprite2D" parent="UICanvas/UI/AMBER/Visuals" unique_id=1265993436]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_s7oqe")
+animation = &"Idle"
+
+[node name="Battery" type="AnimatedSprite2D" parent="UICanvas/UI/AMBER/Visuals" unique_id=1639505405]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_7fydh")
+animation = &"7"
+
+[node name="Area" type="Area2D" parent="UICanvas/UI/AMBER" unique_id=279081239]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UICanvas/UI/AMBER/Area" unique_id=839026982]
+z_index = 1
+shape = SubResource("RectangleShape2D_7fydh")
+
+[node name="AmberRay" type="Line2D" parent="UICanvas/UI/AMBER" unique_id=1074451369]
+visible = false
+z_index = -1
+points = PackedVector2Array(0, 0, 307, 60)
+default_color = Color(0.16000003, 0.65000015, 1, 1)
+
+[connection signal="mouse_entered" from="UICanvas/UI/AMBERPort/PortArea" to="UICanvas/UI/AMBER" method="_on_port_area_mouse_entered"]
+[connection signal="mouse_exited" from="UICanvas/UI/AMBERPort/PortArea" to="UICanvas/UI/AMBER" method="_on_port_area_mouse_exited"]
+[connection signal="button_down" from="UICanvas/UI/DeathUI/VBoxContainer/RestartButton" to="UICanvas/UI" method="_on_restart_button_button_down"]
+[connection signal="button_down" from="UICanvas/UI/WinUI/VBoxContainer/ContinueButton" to="UICanvas/UI" method="_on_continue_button_button_down"]
+[connection signal="mouse_entered" from="UICanvas/UI/AMBER/Area" to="UICanvas/UI/AMBER" method="_on_area_mouse_entered"]
+[connection signal="mouse_exited" from="UICanvas/UI/AMBER/Area" to="UICanvas/UI/AMBER" method="_on_area_mouse_exited"]
