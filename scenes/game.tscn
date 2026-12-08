@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://1jo7eyjmptkf" path="res://scenes/player.tscn" id="2_yqjtg"]
 [ext_resource type="Script" uid="uid://ebia3yvsddsf" path="res://scripts/ui.gd" id="3_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://cxt0gi46yjyb" path="res://assets/AMBER.png" id="4_lbhrr"]
+[ext_resource type="Script" uid="uid://c586pg61j48et" path="res://scripts/amber.gd" id="5_iywne"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s7oqe"]
 atlas = ExtResource("4_lbhrr")
@@ -432,6 +433,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7fydh"]
+size = Vector2(96, 96)
+
 [node name="Game" type="Node2D" unique_id=667015002]
 script = ExtResource("1_lnu2h")
 
@@ -462,6 +466,7 @@ offset_left = 40.0
 offset_top = 40.0
 offset_right = 168.0
 offset_bottom = 168.0
+mouse_filter = 2
 
 [node name="PortSprite" type="TextureRect" parent="UICanvas/UI/AMBERPort" unique_id=1953712218]
 custom_minimum_size = Vector2(128, 128)
@@ -583,20 +588,30 @@ libraries/ = SubResource("AnimationLibrary_iywne")
 
 [node name="AMBER" type="Node2D" parent="UICanvas/UI" unique_id=1374919622]
 position = Vector2(104, 104)
+script = ExtResource("5_iywne")
 
-[node name="Body" type="Sprite2D" parent="UICanvas/UI/AMBER" unique_id=301247646]
+[node name="Visuals" type="Node2D" parent="UICanvas/UI/AMBER" unique_id=2030998132]
+
+[node name="Body" type="Sprite2D" parent="UICanvas/UI/AMBER/Visuals" unique_id=301247646]
 scale = Vector2(2, 2)
 texture = SubResource("AtlasTexture_7fydh")
 
-[node name="Face" type="AnimatedSprite2D" parent="UICanvas/UI/AMBER" unique_id=1265993436]
+[node name="Face" type="AnimatedSprite2D" parent="UICanvas/UI/AMBER/Visuals" unique_id=1265993436]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_s7oqe")
 animation = &"Idle"
 
-[node name="Battery" type="AnimatedSprite2D" parent="UICanvas/UI/AMBER" unique_id=1639505405]
+[node name="Battery" type="AnimatedSprite2D" parent="UICanvas/UI/AMBER/Visuals" unique_id=1639505405]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_7fydh")
 animation = &"7"
 
+[node name="Area" type="Area2D" parent="UICanvas/UI/AMBER" unique_id=279081239]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UICanvas/UI/AMBER/Area" unique_id=839026982]
+shape = SubResource("RectangleShape2D_7fydh")
+
 [connection signal="button_down" from="UICanvas/UI/DeathUI/VBoxContainer/RestartButton" to="UICanvas/UI" method="_on_restart_button_button_down"]
 [connection signal="button_down" from="UICanvas/UI/WinUI/VBoxContainer/ContinueButton" to="UICanvas/UI" method="_on_continue_button_button_down"]
+[connection signal="mouse_entered" from="UICanvas/UI/AMBER/Area" to="UICanvas/UI/AMBER" method="_on_area_mouse_entered"]
+[connection signal="mouse_exited" from="UICanvas/UI/AMBER/Area" to="UICanvas/UI/AMBER" method="_on_area_mouse_exited"]
