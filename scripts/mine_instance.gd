@@ -2,6 +2,10 @@ extends Node2D
 
 @onready var screen_size = get_viewport().get_visible_rect().size
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var player: CharacterBody2D = $/root/Game/Player
+@onready var threats: Node2D = $/root/Game/Level.get_child(0).find_child("Threats")
+@onready var ui: Control = $/root/Game/UICanvas/UI
+
 var start_pos : Vector2
 var end_pos : Vector2
 var rot_vel := randf_range(-1, 1)
@@ -14,7 +18,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	rotate(rot_vel*delta)
-	rot_vel *= pow(0.3, delta)
+	rot_vel *= pow(0.4, delta)
 	position += (end_pos - position) / 30
 	time_elapsed += delta
 	if time_elapsed < 2:
@@ -23,9 +27,14 @@ func _process(delta: float) -> void:
 		animated_sprite.play("Detonating")
 		animated_sprite.speed_scale = 1 + (time_elapsed-2) / 3
 	else:
-		print("You Dead")
+		if threats.get_meta("Enabled"):
+			player.death()
+			player.visible = false
+			threats.set_meta("Enabled", 0)
+		ui.flash()
+		self.queue_free()
 
 
-func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_area_2d_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
 	if Input.is_action_just_pressed("Interact"):
 		self.queue_free()

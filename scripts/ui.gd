@@ -1,5 +1,6 @@
 extends Control
 
+@onready var light_overlay: ColorRect = $LightOverlay
 @onready var dark_overlay: ColorRect = $DarkOverlay
 @onready var death_ui: MarginContainer = $DeathUI
 @onready var ui_fade: AnimationPlayer = $UIFade
@@ -22,6 +23,7 @@ func _process(_delta: float) -> void:
 	
 	overlay_alp += (int(overlay)/3.0 - overlay_alp)/50
 	dark_overlay.color.a = overlay_alp
+	light_overlay.color.a *= 0.99
 	if overlay:
 		dark_overlay.visible = true
 	else:
@@ -80,3 +82,6 @@ func get_new_threat():
 	if button_threat == 0:
 		return load("res://resources/Threat " + str(button_threat) +".tres")
 	return load("res://resources/Threat " + "1" +".tres")
+
+func flash():
+	light_overlay.color.a = 1.0

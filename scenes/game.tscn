@@ -498,6 +498,16 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
+[node name="LightOverlay" type="ColorRect" parent="UICanvas/UI" unique_id=628027744]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
 [node name="DeathUI" type="MarginContainer" parent="UICanvas/UI" unique_id=408757726]
 visible = false
 z_index = 2

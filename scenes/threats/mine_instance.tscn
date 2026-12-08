@@ -48,7 +48,7 @@ script = ExtResource("1_ufa5x")
 scale = Vector2(4.36, 4.36)
 sprite_frames = SubResource("SpriteFrames_s7oqe")
 animation = &"Detonating"
-frame_progress = 0.52686626
+frame_progress = 0.41755068
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1746812284]
 
