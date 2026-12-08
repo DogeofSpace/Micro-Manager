@@ -4,6 +4,7 @@ extends Node2D
 @onready var amber_ray: Line2D = $AmberRay
 @onready var battery: AnimatedSprite2D = $Visuals/Battery
 @onready var face: AnimatedSprite2D = $Visuals/Face
+@onready var port_sprite: TextureRect = $"../AMBERPort/PortSprite"
 
 var attached := false
 var target_pos := Vector2()
@@ -15,6 +16,8 @@ var time_to_charge := 1.0
 var state := "Eepy"
 var time_since_shoot := 999.9
 var time_since_awake := 999.9
+var enabled := false
+var entire_scale := 0.0
 
 func _process(delta: float) -> void:
 	
@@ -49,7 +52,7 @@ func _process(delta: float) -> void:
 	else:
 		amber_ray.visible = false
 		target_pos = Vector2.ONE * 104
-		if hover:
+		if hover and enabled:
 			target_size = 1.1
 		else:
 			target_size = 1.0
@@ -61,26 +64,36 @@ func _process(delta: float) -> void:
 		else:
 			time_to_charge -= delta
 		
-		if energy < 7:
-			state = "Eepy"
-		else:
-			state = "Idle"
+		state = "Eepy"
 	
 	if time_since_shoot < 0.15:
 		state = "Attack"
 	
 	battery.play(str(energy))
 	
-	if hover and Input.is_action_just_pressed("Interact") and not attached:
+	if hover and Input.is_action_just_pressed("Interact") and not attached and enabled:
 		attached = true
 		if energy < 7:
 			time_since_awake = 0.0
-	elif attached and port_hover and Input.is_action_just_pressed("Interact"):
+	elif attached and port_hover and Input.is_action_just_pressed("Interact") and enabled:
 		attached = false
 		time_to_charge = 1.0
 	
 	position += (target_pos - position) / 8
 	visuals.scale += ((Vector2.ONE * target_size) - visuals.scale) / 8
+	if enabled:
+		entire_scale += (1 - entire_scale) / 20
+		visible = true
+		port_sprite.visible = true
+	else:
+		if entire_scale > 0:
+			entire_scale += (entire_scale - 1.05) / 20
+		else:
+			entire_scale = 0.0
+			visible = false
+			port_sprite.visible = false
+	scale = Vector2.ONE * entire_scale
+	port_sprite.offset_transform_scale = Vector2.ONE * entire_scale
 	face.play(state)
 	
 
@@ -93,7 +106,13 @@ func shoot():
 	amber_ray.default_color.s = 0.01
 	amber_ray.width = 20
 
+func disable():
+	energy = 7
+	attached = false
+	enabled = false
 
+func enable():
+	enabled = true
 
 func _on_area_mouse_entered() -> void:
 	hover = true

@@ -26,9 +26,10 @@ func _physics_process(delta: float) -> void:
 		if (state == "Slide") or (state == "Slide Kick"):
 			state = "Slide Kick"
 			velocity.y = JUMP_VELOCITY
+			velocity.x += 10
 			velocity.x *= 1.1
 		else:
-			velocity.y = JUMP_VELOCITY - pow(abs(velocity.x), 0.8)
+			velocity.y = JUMP_VELOCITY - pow(abs(velocity.x) / 2, 0.8)
 	
 	var direction := Input.get_axis("Move Left", "Move Right") * int(control)
 	if abs(velocity.x) < 50:
@@ -42,13 +43,11 @@ func _physics_process(delta: float) -> void:
 		if (Input.is_action_pressed("Slide") or slide_cast.is_colliding()) and control:
 			if not time_since_jump < 0.1:
 				state = "Slide"
-			collision_shape.shape.height = 20
-			collision_shape.position.y = -11
+			set_hit_smol()
 			velocity.x /= 1.005
 		else:
 			state = ""
-			collision_shape.shape.height = 48
-			collision_shape.position.y = -25
+			set_hit_norm()
 		
 		if state == "":
 			if direction * velocity.x > 0 and abs(velocity.x) > 50:
@@ -71,6 +70,8 @@ func _physics_process(delta: float) -> void:
 					velocity.y = -50
 					boost(400)
 	
+	if state == "Dive":
+		set_hit_norm()
 	velocity.x = clamp(velocity.x, -MAX_SPEED, MAX_SPEED)
 	velocity.y = min(velocity.y, 1000)
 	#print(state)
@@ -78,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0
 	move_and_slide()
 	
-	camera.position += (velocity/10 - camera.position)/8
+	camera.position += ((velocity/10) - camera.position)/8
 	animated_sprite.play(state)
 	if state == "Run":
 		animated_sprite.speed_scale = abs(velocity.x / 100)
@@ -105,3 +106,11 @@ func death():
 	control = false
 	y_frozen = true
 	ui.show_death_screen()
+
+func set_hit_smol():
+	collision_shape.shape.height = 20
+	collision_shape.position.y = -11
+
+func set_hit_norm():
+	collision_shape.shape.height = 48
+	collision_shape.position.y = -25

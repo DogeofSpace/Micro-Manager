@@ -8,6 +8,7 @@ extends Control
 @onready var game: Node2D = $/root/Game
 @onready var threat_selection: HBoxContainer = $WinUI/VBoxContainer/ThreatSelection
 @onready var win_message: Label = $WinUI/VBoxContainer/WinMessage
+@onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
 
 var overlay_alp := 0.0
 var overlay = false
@@ -50,7 +51,7 @@ func show_win_screen():
 		win_message.text = "PICK YOUR POISON"
 		buttons = 3
 	overlay = true
-	
+	amber.disable()
 	for x in range(buttons):
 		var threat_button = preload("res://scenes/threat_select.tscn").instantiate()
 		threat_selection.add_child(threat_button)
@@ -68,6 +69,7 @@ func _on_continue_button_button_down() -> void:
 			available_threats.append(child.threat_info.idx)
 		child.disappearing = true
 	selected_threat = -1
+	amber.enable()
 
 func get_new_threat():
 	var button_threat : int = available_threats.pick_random()

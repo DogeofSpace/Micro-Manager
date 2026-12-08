@@ -1,5 +1,6 @@
 extends Area2D
 
+
 @onready var player: CharacterBody2D = $/root/Game/Player
 @onready var threats: Node2D = get_parent().find_child("Threats")
 @onready var ui: Control = $/root/Game/UICanvas/UI

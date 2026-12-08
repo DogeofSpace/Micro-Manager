@@ -477,6 +477,7 @@ custom_minimum_size = Vector2(128, 128)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+offset_transform_enabled = true
 texture = SubResource("AtlasTexture_s7oqe")
 expand_mode = 1
 
