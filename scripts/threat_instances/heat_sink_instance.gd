@@ -6,6 +6,7 @@ extends Node2D
 @onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
 @onready var ui: Control = $/root/Game/UICanvas/UI
 @onready var arrow_pivot: Node2D = $ArrowPivot
+@onready var lever: AnimatedSprite2D = $Lever
 
 var time_since_pull := 0.0
 var set_to_leave := false
@@ -20,9 +21,15 @@ func _process(delta: float) -> void:
 	if not threats.get_meta("Enabled"):
 		set_to_leave = true
 	
+	if time_since_pull < 0.5:
+		lever.play("Pull")
+	else:
+		lever.play("Idle")
+	
+	
 	if not set_to_leave:
 		scale += (Vector2.ONE - scale) /20
-		arrow_pivot.rotation_degrees =  time_since_pull * 4.5
+		arrow_pivot.rotation_degrees +=  (time_since_pull * 4.5 - arrow_pivot.rotation_degrees)/8
 	elif removal_delay == 0.0:
 		scale += (scale - Vector2.ONE * 1.01) /20
 		arrow_pivot.rotation_degrees += 10
@@ -46,3 +53,8 @@ func kill():
 	threats.set_meta("Enabled", 0)
 	removal_delay = 1
 	ui.flash()
+
+
+func _on_lever_area_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
+	if amber.just_shot():
+		time_since_pull = 0.0

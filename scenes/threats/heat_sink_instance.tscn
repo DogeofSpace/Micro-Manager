@@ -38,6 +38,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7oqe"]
+size = Vector2(174, 126)
+
 [node name="Heat Sink Instance" type="Node2D" unique_id=240184676]
 script = ExtResource("1_ip2j1")
 
@@ -58,3 +61,11 @@ position = Vector2(-275, -105)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_s7oqe")
 animation = &"Idle"
+
+[node name="LeverArea" type="Area2D" parent="." unique_id=1654349073]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeverArea" unique_id=421179248]
+position = Vector2(-275, -63)
+shape = SubResource("RectangleShape2D_s7oqe")
+
+[connection signal="input_event" from="LeverArea" to="." method="_on_lever_area_input_event"]
