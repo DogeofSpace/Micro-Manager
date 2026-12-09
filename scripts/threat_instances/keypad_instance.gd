@@ -23,30 +23,80 @@ extends Node2D
 var set_to_leave := false
 var removal_delay := 0.0
 var display : int
+var time_elapsed := 0.0
+var time_to_next_tick := 0.5
+var tick_parity := -1
+var button_symbols := []
 
 func _ready() -> void:
+	rotation_degrees = 90
 	scale = Vector2()
 	display = randi_range(0, 3)
-	base.play(str(display))
+	base.play(str(display + 1))
 	var unpicked_symbols := range(4)
 	for x in range(4):
 		var picked_symbol : int = unpicked_symbols.pick_random()
-		symbols[x].play(str(picked_symbol))
+		symbols[x].play(str(picked_symbol + 1))
 		symbols[x].rotation_degrees = randi_range(0, 3) * 90
+		button_symbols.append(picked_symbol)
 		unpicked_symbols.erase(picked_symbol)
 
 func _process(delta: float) -> void:
 	position = Vector2 (screen_size.x - 100, 100)
+	time_elapsed += delta
 	
 	if not threats.get_meta("Enabled"):
 		set_to_leave = true
 	
 	if not set_to_leave:
 		scale += (Vector2.ONE - scale) /20
+		rotation_degrees += rotation_degrees/-20
 	elif removal_delay == 0.0:
 		scale += (scale - Vector2.ONE * 1.01) /20
+		rotation_degrees += (rotation_degrees + 5)/20
 		if scale.x <= 0:
 			self.queue_free()
 	else:
 		removal_delay -= delta
 		removal_delay = max(removal_delay, 0)
+	
+	if set_to_leave:
+		return
+	
+	if time_elapsed > 8:
+		kill()
+	elif time_elapsed > 1.5:
+		time_to_next_tick -= delta
+		if time_to_next_tick <= 0:
+			time_to_next_tick = 0.5 / ((time_elapsed - 1.5)/4 + 1)
+			rotation_degrees = 5 * tick_parity
+			tick_parity *= -1
+
+
+func _on_button_area_1_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
+	respond_to_click(1)
+
+func _on_button_area_2_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
+	respond_to_click(2)
+
+func _on_button_area_3_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
+	respond_to_click(3)
+
+func _on_button_area_4_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
+	respond_to_click(4)
+
+func kill():
+	player.death()
+	player.visible = false
+	threats.set_meta("Enabled", 0)
+	rotation = 0
+	removal_delay = 1
+	ui.flash()
+
+func respond_to_click(idx : int):
+	if amber.just_shot() and time_elapsed < 8:
+		button_downs[idx - 1].visible = true
+		if button_symbols[idx - 1] == display:
+			set_to_leave = true
+		else:
+			time_elapsed = 8

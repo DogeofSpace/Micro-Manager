@@ -109,6 +109,18 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7oqe"]
+size = Vector2(69, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cx1s5"]
+size = Vector2(69, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pv08"]
+size = Vector2(69, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hrtkc"]
+size = Vector2(69, 39)
+
 [node name="Keypad Instance" type="Node2D" unique_id=1962599042]
 script = ExtResource("1_cx1s5")
 
@@ -164,3 +176,32 @@ position = Vector2(33, 44)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_7fydh")
 animation = &"4"
+
+[node name="ButtonArea1" type="Area2D" parent="." unique_id=514304801]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonArea1" unique_id=300727083]
+position = Vector2(-34.5, 7.5)
+shape = SubResource("RectangleShape2D_s7oqe")
+
+[node name="ButtonArea2" type="Area2D" parent="." unique_id=286629247]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonArea2" unique_id=677204736]
+position = Vector2(34.5, 7.5)
+shape = SubResource("RectangleShape2D_cx1s5")
+
+[node name="ButtonArea3" type="Area2D" parent="." unique_id=950754912]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonArea3" unique_id=1494281672]
+position = Vector2(-34.5, 46.5)
+shape = SubResource("RectangleShape2D_1pv08")
+
+[node name="ButtonArea4" type="Area2D" parent="." unique_id=758674675]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonArea4" unique_id=1325087974]
+position = Vector2(34.5, 46.5)
+shape = SubResource("RectangleShape2D_hrtkc")
+
+[connection signal="input_event" from="ButtonArea1" to="." method="_on_button_area_1_input_event"]
+[connection signal="input_event" from="ButtonArea2" to="." method="_on_button_area_2_input_event"]
+[connection signal="input_event" from="ButtonArea3" to="." method="_on_button_area_3_input_event"]
+[connection signal="input_event" from="ButtonArea4" to="." method="_on_button_area_4_input_event"]

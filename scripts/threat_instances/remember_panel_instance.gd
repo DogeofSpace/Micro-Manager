@@ -111,9 +111,6 @@ func _on_button_3_area_input_event(_viewport: Node, _event: InputEvent, _shape_i
 
 func respond_to_click(idx : int):
 	if amber.just_shot() and time_elapsed < 7:
-		print(sequence)
-		print(sequence_step)
-		print(idx)
 		if button_illumination[idx] > 0:
 			return
 		button_illumination[idx] = 0.2
