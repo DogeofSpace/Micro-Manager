@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bo0fujs5xcsiu"]
+
+[ext_resource type="Texture2D" uid="uid://dyoi1xuv4otov" path="res://assets/Heat Sink.png" id="1_6g14u"]
+[ext_resource type="Script" uid="uid://dc61tn31kcvw5" path="res://scripts/threat_instances/heat_sink_instance.gd" id="1_ip2j1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fydh"]
+atlas = ExtResource("1_6g14u")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_troyc"]
+atlas = ExtResource("1_6g14u")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ip2j1"]
+atlas = ExtResource("1_6g14u")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyvvw"]
+atlas = ExtResource("1_6g14u")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7oqe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ip2j1")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyvvw")
+}],
+"loop": 1,
+"name": &"Pull",
+"speed": 5.0
+}]
+
+[node name="Heat Sink Instance" type="Node2D" unique_id=240184676]
+script = ExtResource("1_ip2j1")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=630033453]
+position = Vector2(-96, -96)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_7fydh")
+
+[node name="ArrowPivot" type="Node2D" parent="." unique_id=1620523773]
+
+[node name="Arrow" type="Sprite2D" parent="ArrowPivot" unique_id=250477248]
+position = Vector2(-51, 0)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_troyc")
+
+[node name="Lever" type="AnimatedSprite2D" parent="." unique_id=526470367]
+position = Vector2(-275, -105)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_s7oqe")
+animation = &"Idle"

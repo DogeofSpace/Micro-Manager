@@ -1,0 +1,48 @@
+extends Node2D
+
+@onready var screen_size = get_viewport().get_visible_rect().size
+@onready var player: CharacterBody2D = $/root/Game/Player
+@onready var threats: Node2D = $/root/Game/Level.get_child(0).find_child("Threats")
+@onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
+@onready var ui: Control = $/root/Game/UICanvas/UI
+@onready var arrow_pivot: Node2D = $ArrowPivot
+
+var time_since_pull := 0.0
+var set_to_leave := false
+var removal_delay := 0.0
+
+func _ready() -> void:
+	scale = Vector2()
+
+func _process(delta: float) -> void:
+	position = screen_size
+	
+	if not threats.get_meta("Enabled"):
+		set_to_leave = true
+	
+	if not set_to_leave:
+		scale += (Vector2.ONE - scale) /20
+		arrow_pivot.rotation_degrees =  time_since_pull * 4.5
+	elif removal_delay == 0.0:
+		scale += (scale - Vector2.ONE * 1.01) /20
+		arrow_pivot.rotation_degrees += 10
+		if scale.x <= 0:
+			self.queue_free()
+	else:
+		removal_delay -= delta
+		removal_delay = max(removal_delay, 0)
+		arrow_pivot.rotation_degrees += 10
+	
+	if time_since_pull > 20 and not set_to_leave:
+		kill()
+	
+	time_since_pull += delta
+	
+
+
+func kill():
+	player.death()
+	player.visible = false
+	threats.set_meta("Enabled", 0)
+	removal_delay = 1
+	ui.flash()

@@ -51,6 +51,8 @@ func _process(delta: float) -> void:
 		position.y += ((screen_size.y) - position.y)/20
 	elif removal_delay == 0.0:
 		position.y += (position.y - (screen_size.y-2))/20
+		if position.y > screen_size.y + 200:
+			self.queue_free()
 	else:
 		removal_delay -= delta
 		removal_delay = max(removal_delay, 0)

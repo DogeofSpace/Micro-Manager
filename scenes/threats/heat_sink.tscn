@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://iseogv7qygaq"]
+
+[ext_resource type="Script" uid="uid://c80i65j7u8eah" path="res://scripts/threat_spawners/heat_sink.gd" id="1_q1h43"]
+
+[node name="Heat Sink" type="Node2D" unique_id=431397377]
+script = ExtResource("1_q1h43")
