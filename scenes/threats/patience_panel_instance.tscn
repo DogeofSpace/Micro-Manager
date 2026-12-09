@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3sksue4l1d5x"]
 
-[ext_resource type="Script" uid="uid://biibvguwbb0r8" path="res://scripts/patience_panel_instance.gd" id="1_4y8kh"]
+[ext_resource type="Script" uid="uid://biibvguwbb0r8" path="res://scripts/threat_instances/patience_panel_instance.gd" id="1_4y8kh"]
 [ext_resource type="Texture2D" uid="uid://h2xq21nkx466" path="res://assets/Patience.png" id="1_yc1ti"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yc1ti"]

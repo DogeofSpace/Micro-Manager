@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c67rj3f4ybhvp"]
 
-[ext_resource type="Script" uid="uid://1bfvvai08hwd" path="res://scripts/mine_instance.gd" id="1_ufa5x"]
+[ext_resource type="Script" uid="uid://1bfvvai08hwd" path="res://scripts/threat_instances/mine_instance.gd" id="1_ufa5x"]
 [ext_resource type="Texture2D" uid="uid://dpv1d8v7qiaji" path="res://assets/Bunny.png" id="2_qna2e"]
 [ext_resource type="Texture2D" uid="uid://cgm13r01g08vd" path="res://assets/Mine.png" id="2_ufa5x"]
 

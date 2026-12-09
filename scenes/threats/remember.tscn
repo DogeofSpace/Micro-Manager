@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://3c11pnmt22d"]
+
+[ext_resource type="Script" uid="uid://qxonermke226" path="res://scripts/threat_spawners/remember.gd" id="1_wy70c"]
+
+[node name="Remember" type="Node2D" unique_id=905191818]
+script = ExtResource("1_wy70c")

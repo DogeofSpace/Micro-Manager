@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dohdvth7yrhbs"]
 
-[ext_resource type="Script" uid="uid://don10n56k75en" path="res://scripts/patience.gd" id="1_u6hr0"]
+[ext_resource type="Script" uid="uid://don10n56k75en" path="res://scripts/threat_spawners/patience.gd" id="1_u6hr0"]
 
 [node name="Patience" type="Node2D" unique_id=1163997462]
 script = ExtResource("1_u6hr0")

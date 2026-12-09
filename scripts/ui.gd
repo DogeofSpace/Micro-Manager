@@ -81,7 +81,7 @@ func get_new_threat():
 	available_threats.erase(button_threat)
 	if button_threat == 0:
 		return load("res://resources/Threat " + str(button_threat) +".tres")
-	return load("res://resources/Threat " + "2" +".tres")
+	return load("res://resources/Threat " + "3" +".tres")
 
 func flash():
 	light_overlay.color.a = 1.0

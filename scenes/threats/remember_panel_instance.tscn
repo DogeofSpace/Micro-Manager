@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://b4v41jot3i32u"]
+
+[ext_resource type="Texture2D" uid="uid://g7bt803pq5u1" path="res://assets/Remember.png" id="1_dbhk4"]
+[ext_resource type="Script" uid="uid://qhayrt45dud3" path="res://scripts/threat_instances/remember_panel_instance.gd" id="1_svtq4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fydh"]
+atlas = ExtResource("1_dbhk4")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_troyc"]
+atlas = ExtResource("1_dbhk4")
+region = Rect2(128, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svtq4"]
+atlas = ExtResource("1_dbhk4")
+region = Rect2(0, 64, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wiblo"]
+atlas = ExtResource("1_dbhk4")
+region = Rect2(128, 64, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clniw"]
+atlas = ExtResource("1_dbhk4")
+region = Rect2(128, 128, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbhk4"]
+atlas = ExtResource("1_dbhk4")
+region = Rect2(0, 128, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5e34"]
+atlas = ExtResource("1_dbhk4")
+region = Rect2(128, 128, 128, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7oqe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clniw")
+}],
+"loop": 1,
+"name": &"Dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbhk4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5e34")
+}],
+"loop": 1,
+"name": &"Flash",
+"speed": 6.0
+}]
+
+[node name="Remember Panel Instance" type="Node2D" unique_id=916292789]
+script = ExtResource("1_svtq4")
+
+[node name="Base" type="Sprite2D" parent="." unique_id=1880563216]
+position = Vector2(0, -96.00001)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_7fydh")
+
+[node name="Button1" type="Sprite2D" parent="." unique_id=150492749]
+visible = false
+position = Vector2(0, -96.00001)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_troyc")
+
+[node name="Button2" type="Sprite2D" parent="." unique_id=1274144312]
+visible = false
+position = Vector2(0, -96.00001)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_svtq4")
+
+[node name="Button3" type="Sprite2D" parent="." unique_id=543409608]
+visible = false
+position = Vector2(0, -96.00001)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_wiblo")
+
+[node name="WrongFlash" type="AnimatedSprite2D" parent="." unique_id=1761633588]
+visible = false
+position = Vector2(0, -96.00001)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_s7oqe")
+animation = &"Dead"
