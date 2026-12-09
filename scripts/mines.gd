@@ -5,8 +5,11 @@ extends Node2D
 
 var mine := preload("res://scenes/threats/mine_instance.tscn")
 
-func activate():
+func activate(harmless: bool = false):
 	for x in range(3):
-		ui_canvas.add_child(mine.instantiate())
+		var mine_instance := mine.instantiate()
+		if harmless:
+			mine_instance.harmless = true
+		ui_canvas.add_child(mine_instance)
 		timer.start()
 		await timer.timeout

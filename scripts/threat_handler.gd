@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 		while threat_to_activate == 0:
 			threat_to_activate = game.current_threats.pick_random()
 		threats.find_child(threat_names[threat_to_activate - 1], true, false).activate()
-		time_til_threat = randf_range(5, 15) / pow((game.current_threats.size() - 1), 1.2)
+		time_til_threat = randf_range(10, 20) / pow((game.current_threats.size() - 1), 1.2)
 
 func start_threat_arrival():
 	time_til_threat = 5.0

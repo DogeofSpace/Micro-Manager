@@ -1,0 +1,58 @@
+extends Node2D
+
+@onready var screen_size = get_viewport().get_visible_rect().size
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var player: CharacterBody2D = $/root/Game/Player
+@onready var threats: Node2D = $/root/Game/Level.get_child(0).find_child("Threats")
+@onready var button_pressed: Sprite2D = $ButtonPressed
+@onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
+@onready var ui: Control = $/root/Game/UICanvas/UI
+
+var removal_delay := 0.0
+var time_elapsed := 0.0
+var activated := false
+var set_to_leave := false
+
+func _ready() -> void:
+	position = Vector2(screen_size.x/2, -100)
+	animated_sprite.play("Ready")
+
+func _process(delta: float) -> void:
+	time_elapsed += delta
+	
+	if not threats.get_meta("Enabled"):
+		set_to_leave = true
+	
+	if not set_to_leave:
+		position.y += (60 - position.y)/20
+		if animated_sprite.animation == "Countdown" and not animated_sprite.is_playing() and activated:
+			kill()
+	elif removal_delay == 0.0:
+		position.y += (position.y - 61)/20
+		if position.y < -200:
+			self.queue_free()
+	else:
+		removal_delay -= delta
+		removal_delay = max(removal_delay, 0)
+	
+	if time_elapsed > 1.5 and not activated and not set_to_leave:
+		animated_sprite.play("Countdown")
+		activated = true
+	
+	
+
+func _on_area_2d_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
+	if amber.time_since_shoot < 0.1:
+		button_pressed.visible = true
+		if animated_sprite.frame == 3:
+			set_to_leave = true
+		else:
+			kill()
+
+func kill():
+	player.death()
+	player.visible = false
+	threats.set_meta("Enabled", 0)
+	animated_sprite.play("Oops")
+	removal_delay = 1
+	ui.flash()

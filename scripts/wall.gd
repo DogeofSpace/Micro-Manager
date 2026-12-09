@@ -15,7 +15,6 @@ func _physics_process(delta: float) -> void:
 	elif not player.control:
 		global_position.x -= move
 	vert_offset += delta / 2
-	print(vert_offset)
 	animated_sprite.material.set_shader_parameter("offset", vert_offset)
 
 

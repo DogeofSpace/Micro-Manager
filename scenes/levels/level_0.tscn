@@ -5,7 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://y5vd5o5rvcbb" path="res://scenes/start_trigger.tscn" id="2_jjvta"]
 [ext_resource type="PackedScene" uid="uid://cbb6aqe03wdpv" path="res://scenes/end_trigger.tscn" id="3_3mnpy"]
 [ext_resource type="PackedScene" uid="uid://c0a0vnw5j0v5c" path="res://scenes/killzone.tscn" id="4_6ayib"]
+[ext_resource type="PackedScene" uid="uid://bm4yn1hj4dx32" path="res://scenes/threats/mines.tscn" id="6_3mnpy"]
 [ext_resource type="Script" uid="uid://ct67uhjw0jen1" path="res://scripts/amber_trigger.gd" id="6_jjvta"]
+[ext_resource type="Script" uid="uid://ch167nx5tgg3t" path="res://scenes/levels/bunny_trigger.gd" id="8_6ayib"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3mnpy"]
 texture = ExtResource("1_jjvta")
@@ -101,6 +103,8 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Threats/Pit" unique_id=2078322843]
 shape = SubResource("WorldBoundaryShape2D_s7oqe")
+
+[node name="Mines" parent="Threats" unique_id=1093200298 instance=ExtResource("6_3mnpy")]
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=332224040]
 position = Vector2(441, -207)
@@ -300,6 +304,16 @@ script = ExtResource("6_jjvta")
 position = Vector2(6, -2)
 shape = SubResource("RectangleShape2D_s7oqe")
 
+[node name="BunnyTrigger" type="Area2D" parent="." unique_id=732079747]
+position = Vector2(4811, 1)
+collision_mask = 2
+script = ExtResource("8_6ayib")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BunnyTrigger" unique_id=683444924]
+position = Vector2(37, -1)
+shape = SubResource("RectangleShape2D_s7oqe")
+
 [connection signal="body_entered" from="AMBERTrigger" to="AMBERTrigger" method="_on_body_entered"]
+[connection signal="body_entered" from="BunnyTrigger" to="BunnyTrigger" method="_on_body_entered"]
 
 [editable path="Threats/Pit"]

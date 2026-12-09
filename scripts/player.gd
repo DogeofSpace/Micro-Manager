@@ -13,6 +13,7 @@ var state := "Idle"
 var time_since_jump := 999.9
 var control := true
 var y_frozen := false
+var dead := false
 
 func _physics_process(delta: float) -> void:
 	
@@ -103,6 +104,7 @@ func approach_x(x : float):
 	global_position.x += (x - global_position.x)/30
 
 func death():
+	dead = true
 	control = false
 	y_frozen = true
 	ui.show_death_screen()
