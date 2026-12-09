@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c82v0xkfvrgd2"]
+
+[ext_resource type="Script" uid="uid://ci0tgahnyclbm" path="res://scripts/threat_spawners/keypad.gd" id="1_05opj"]
+
+[node name="Keypad" type="Node2D" unique_id=559812732]
+script = ExtResource("1_05opj")

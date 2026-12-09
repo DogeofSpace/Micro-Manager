@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://ca0g2csbxlwhp"]
+
+[ext_resource type="Script" uid="uid://b8dbn3ce6mds8" path="res://scripts/threat_instances/keypad_instance.gd" id="1_cx1s5"]
+[ext_resource type="Texture2D" uid="uid://d26lwvl2e2kq0" path="res://assets/Keypad.png" id="1_k7vks"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx1s5"]
+atlas = ExtResource("1_k7vks")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pv08"]
+atlas = ExtResource("1_k7vks")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hrtkc"]
+atlas = ExtResource("1_k7vks")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u83eo"]
+atlas = ExtResource("1_k7vks")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7oqe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cx1s5")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pv08")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hrtkc")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u83eo")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7oqe"]
+atlas = ExtResource("1_k7vks")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7vks"]
+atlas = ExtResource("1_k7vks")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1s2u"]
+atlas = ExtResource("1_k7vks")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqeyk"]
+atlas = ExtResource("1_k7vks")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fiwi0"]
+atlas = ExtResource("1_k7vks")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7fydh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7vks")
+}],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1s2u")
+}],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqeyk")
+}],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fiwi0")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}]
+
+[node name="Keypad Instance" type="Node2D" unique_id=1962599042]
+script = ExtResource("1_cx1s5")
+
+[node name="Base" type="AnimatedSprite2D" parent="." unique_id=1742496241]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_s7oqe")
+animation = &"1"
+
+[node name="ButtonDown1" type="Sprite2D" parent="." unique_id=175000241]
+visible = false
+position = Vector2(-33, 9)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_s7oqe")
+
+[node name="ButtonDown2" type="Sprite2D" parent="." unique_id=859880753]
+visible = false
+position = Vector2(33, 9)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_s7oqe")
+
+[node name="ButtonDown3" type="Sprite2D" parent="." unique_id=1650143751]
+visible = false
+position = Vector2(-33, 45)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_s7oqe")
+
+[node name="ButtonDown4" type="Sprite2D" parent="." unique_id=812026087]
+visible = false
+position = Vector2(33, 44)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_s7oqe")
+
+[node name="Symbol1" type="AnimatedSprite2D" parent="." unique_id=623124779]
+position = Vector2(-33, 9)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_7fydh")
+animation = &"1"
+
+[node name="Symbol2" type="AnimatedSprite2D" parent="." unique_id=698158080]
+position = Vector2(33, 9)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_7fydh")
+animation = &"2"
+
+[node name="Symbol3" type="AnimatedSprite2D" parent="." unique_id=2037582640]
+position = Vector2(-33, 45)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_7fydh")
+animation = &"3"
+
+[node name="Symbol4" type="AnimatedSprite2D" parent="." unique_id=149996649]
+position = Vector2(33, 44)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_7fydh")
+animation = &"4"

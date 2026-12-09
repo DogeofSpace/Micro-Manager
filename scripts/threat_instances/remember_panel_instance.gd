@@ -5,16 +5,13 @@ extends Node2D
 @onready var threats: Node2D = $/root/Game/Level.get_child(0).find_child("Threats")
 @onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
 @onready var ui: Control = $/root/Game/UICanvas/UI
-@onready var button_1: Sprite2D = $Button1
-@onready var button_2: Sprite2D = $Button2
-@onready var button_3: Sprite2D = $Button3
 @onready var base: Sprite2D = $Base
 @onready var wrong_flash: AnimatedSprite2D = $WrongFlash
 
 @onready var buttons := [
-	button_1,
-	button_2,
-	button_3
+	$Button1,
+	$Button2,
+	$Button3
 ]
 var set_to_leave := false
 var time_elapsed := 0.0
