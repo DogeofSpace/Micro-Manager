@@ -1,0 +1,19 @@
+extends Control
+
+@onready var ui: Control = $".."
+@onready var menu_animation: AnimationPlayer = $"Start Menu Animation"
+
+var will_delete := false
+
+func _on_back_button_pressed() -> void:
+	close_this_menu()
+	ui.open_menu("Main Menu")
+
+func close_this_menu():
+	menu_animation.play_backwards("Start Menu")
+	will_delete = true
+
+
+func _on_start_menu_animation_animation_finished(_anim_name: StringName) -> void:
+	if will_delete:
+		self.queue_free()

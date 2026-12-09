@@ -11,6 +11,12 @@ extends Control
 @onready var win_message: Label = $WinUI/VBoxContainer/WinMessage
 @onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
 
+var menus := {
+	"Main Menu" : preload("res://scenes/main_menu.tscn"),
+	"Start Menu" : preload("res://scenes/start_menu.tscn")
+}
+
+
 var overlay_alp := 0.0
 var overlay = false
 var available_threats := range(1, 7)
@@ -89,3 +95,6 @@ func get_new_threat():
 
 func flash():
 	light_overlay.color.a = 1.0
+
+func open_menu(menu_name : String):
+	add_child(menus.get(menu_name).instantiate())

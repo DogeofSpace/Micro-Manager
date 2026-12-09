@@ -11,8 +11,8 @@ const JUMP_VELOCITY = -400.0
 var facing_direction := 1
 var state := "Idle"
 var time_since_jump := 999.9
-var control := true
-var y_frozen := false
+var control := false
+var y_frozen := true
 var dead := false
 
 func _physics_process(delta: float) -> void:

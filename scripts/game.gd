@@ -25,9 +25,6 @@ var current_threats := [
 	
 ]
 
-func _ready() -> void:
-	load_level()
-
 func load_level():
 	if level.get_child_count():
 		level.remove_child(level.get_child(0))
