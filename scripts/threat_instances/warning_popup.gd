@@ -34,9 +34,12 @@ func _process(delta: float) -> void:
 	
 	if activated:
 		sprite.play("Flashing")
+		sprite.speed_scale = 1 + time_elapsed/10
 	else:
-		sprite.play("Chill")
-		sprite.speed_scale = 1 + time_elapsed/3
+		if set_to_leave:
+			sprite.play("Sad")
+		else:
+			sprite.play("Chill")
 	
 	if not set_to_leave:
 		position += movement_dir * speed * delta
@@ -44,7 +47,7 @@ func _process(delta: float) -> void:
 		if activated and time_elapsed > 5.0:
 			kill()
 	elif removal_delay == 0.0:
-		scale += (scale - Vector2.ONE * 1.01) /20
+		scale += (scale - Vector2.ONE * 1.02) /20
 		if scale.x <= 0:
 			self.queue_free()
 	else:
