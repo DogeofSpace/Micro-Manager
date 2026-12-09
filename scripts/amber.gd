@@ -125,3 +125,9 @@ func _on_port_area_mouse_entered() -> void:
 
 func _on_port_area_mouse_exited() -> void:
 	port_hover = false
+
+func just_shot():
+	if attached and (energy > 0 or time_since_shoot < 0.1) and Input.is_action_just_pressed("Interact"):
+		return true
+	else:
+		return false 

@@ -53,6 +53,15 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7oqe"]
+size = Vector2(99, 141)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_svtq4"]
+size = Vector2(102, 141)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wiblo"]
+size = Vector2(99, 141)
+
 [node name="Remember Panel Instance" type="Node2D" unique_id=916292789]
 script = ExtResource("1_svtq4")
 
@@ -85,3 +94,25 @@ position = Vector2(0, -96.00001)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_s7oqe")
 animation = &"Dead"
+
+[node name="Button1Area" type="Area2D" parent="." unique_id=2055862231]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Button1Area" unique_id=69578565]
+position = Vector2(-109.5, -88.5)
+shape = SubResource("RectangleShape2D_s7oqe")
+
+[node name="Button2Area" type="Area2D" parent="." unique_id=1883996664]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Button2Area" unique_id=1679207322]
+position = Vector2(0, -88.5)
+shape = SubResource("RectangleShape2D_svtq4")
+
+[node name="Button3Area" type="Area2D" parent="." unique_id=130920673]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Button3Area" unique_id=558324759]
+position = Vector2(109.5, -88.5)
+shape = SubResource("RectangleShape2D_wiblo")
+
+[connection signal="input_event" from="Button1Area" to="." method="_on_button_1_area_input_event"]
+[connection signal="input_event" from="Button2Area" to="." method="_on_button_2_area_input_event"]
+[connection signal="input_event" from="Button3Area" to="." method="_on_button_3_area_input_event"]

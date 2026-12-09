@@ -10,6 +10,6 @@ func activate(harmless: bool = false):
 		var mine_instance := mine.instantiate()
 		if harmless:
 			mine_instance.harmless = true
-		ui_canvas.add_child(mine_instance)
+		ui_canvas.call_deferred("add_child", mine_instance)
 		timer.start()
 		await timer.timeout

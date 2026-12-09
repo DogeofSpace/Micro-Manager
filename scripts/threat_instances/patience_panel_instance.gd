@@ -42,7 +42,7 @@ func _process(delta: float) -> void:
 	
 
 func _on_area_2d_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
-	if amber.time_since_shoot < 0.1:
+	if amber.just_shot():
 		button_pressed.visible = true
 		if animated_sprite.frame == 3:
 			set_to_leave = true
