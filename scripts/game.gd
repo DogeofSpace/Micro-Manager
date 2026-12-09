@@ -19,6 +19,7 @@ var threats := [
 	preload("res://scenes/threats/remember.tscn"),
 	preload("res://scenes/threats/heat_sink.tscn"),
 	preload("res://scenes/threats/keypad.tscn"),
+	preload("res://scenes/threats/warning.tscn")
 ]
 var current_threats := [
 	

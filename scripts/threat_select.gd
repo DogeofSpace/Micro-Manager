@@ -15,16 +15,20 @@ const margin_cont_consts := [
 @onready var ui: Control = $/root/Game/UICanvas/UI
 @onready var margin_container: MarginContainer = $MarginContainer
 @onready var sprite: TextureRect = $MarginContainer/Sprite
-@onready var threat_info : Resource = ui.get_new_threat()
+@onready var threat_info
 @onready var tooltip: PanelContainer = $Tooltip
 @onready var threat_name: Label = $Tooltip/MarginContainer/VBoxContainer/Name
 @onready var description: RichTextLabel = $Tooltip/MarginContainer/VBoxContainer/Description
 
 func _ready() -> void:
-	sprite.texture = threat_info.texture
-	threat_name.text = threat_info.name
-	description.text = threat_info.description
-	tooltip.visible = false
+	threat_info = ui.get_new_threat()
+	if threat_info:
+		sprite.texture = threat_info.texture
+		threat_name.text = threat_info.name
+		description.text = threat_info.description
+		tooltip.visible = false
+	else:
+		self.queue_free()
 
 
 func _process(_delta: float) -> void:

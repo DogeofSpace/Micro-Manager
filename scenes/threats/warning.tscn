@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://j6gxvpyp56jt"]
+
+[ext_resource type="Script" uid="uid://7astsoq2xfrx" path="res://scripts/threat_spawners/warning.gd" id="1_jpnvs"]
+
+[node name="Warning" type="Node2D" unique_id=1055409099]
+script = ExtResource("1_jpnvs")

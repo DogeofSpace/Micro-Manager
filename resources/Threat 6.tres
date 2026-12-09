@@ -12,5 +12,5 @@ script = ExtResource("1_1alvj")
 idx = 6
 name = "Warning"
 texture = SubResource("AtlasTexture_2hots")
-description = "Although it looks like a minor inconvenience at first, you must remove it quickly before time runs out."
+description = "It moves around the screen. Only click it when it flashes to remove it. Failing will not be taken lightly."
 metadata/_custom_type_script = "uid://cbedtbj38m61h"

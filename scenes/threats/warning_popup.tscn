@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://2v8qbu128tvt"]
+
+[ext_resource type="Script" uid="uid://b8afu6uy5cga0" path="res://scripts/threat_instances/warning_popup.gd" id="1_knbvn"]
+[ext_resource type="Texture2D" uid="uid://b50rhkgx4krec" path="res://assets/Warning.png" id="2_8r1h1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxq3j"]
+atlas = ExtResource("2_8r1h1")
+region = Rect2(0, 128, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vybh6"]
+atlas = ExtResource("2_8r1h1")
+region = Rect2(0, 64, 128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1s4d"]
+atlas = ExtResource("2_8r1h1")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s7oqe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxq3j")
+}],
+"loop": 1,
+"name": &"Chill",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vybh6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1s4d")
+}],
+"loop": 1,
+"name": &"Flashing",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7oqe"]
+size = Vector2(248, 120)
+
+[node name="Warning Popup" type="Node2D" unique_id=2052493820]
+script = ExtResource("1_knbvn")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1300973090]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_s7oqe")
+animation = &"Chill"
+
+[node name="PopupArea" type="Area2D" parent="." unique_id=1725051186]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PopupArea" unique_id=109340055]
+shape = SubResource("RectangleShape2D_s7oqe")

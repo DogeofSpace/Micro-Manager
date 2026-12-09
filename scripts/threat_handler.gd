@@ -4,6 +4,7 @@ extends Node
 @onready var game: Node2D = $/root/Game
 var time_til_threat := 999.9
 var current_activable_threats := []
+var most_recent_threat := 0
 const threat_names := [
 	"Mines",
 	"Patience",
@@ -26,6 +27,9 @@ func _process(delta: float) -> void:
 		time_til_threat -= delta
 	elif current_activable_threats:
 		var threat_to_activate = current_activable_threats.pick_random()
+		while threat_to_activate == most_recent_threat:
+			threat_to_activate = current_activable_threats.pick_random()
+		most_recent_threat = threat_to_activate
 		threats.find_child(threat_names[threat_to_activate - 1], true, false).activate()
 		time_til_threat = randf_range(10, 20) / pow(current_activable_threats.size(), 1.2)
 

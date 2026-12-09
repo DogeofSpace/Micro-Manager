@@ -75,13 +75,17 @@ func _on_continue_button_button_down() -> void:
 	amber.enable()
 
 func get_new_threat():
-	var button_threat : int = available_threats.pick_random()
+	var button_threat : int
+	if available_threats:
+		button_threat = available_threats.pick_random()
+	else:
+		return
 	if game.current_level == 0:
 		button_threat = 0
 	available_threats.erase(button_threat)
-	if button_threat == 0:
-		return load("res://resources/Threat " + str(button_threat) +".tres")
-	return load("res://resources/Threat " + "5" +".tres")
+	#if button_threat == 0:
+	return load("res://resources/Threat " + str(button_threat) +".tres")
+	#return load("res://resources/Threat " + "5" +".tres")
 
 func flash():
 	light_overlay.color.a = 1.0
