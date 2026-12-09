@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 		time_til_threat = randf_range(10, 20) / pow(current_activable_threats.size(), 1.2)
 
 func start_threat_arrival():
-	time_til_threat = 5.0
+	time_til_threat = 3.0
 	current_activable_threats = []
 	for threat in game.current_threats:
 		if non_activable_threats.has(threat):

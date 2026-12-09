@@ -52,3 +52,5 @@ animation = &"Chill"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PopupArea" unique_id=109340055]
 shape = SubResource("RectangleShape2D_s7oqe")
+
+[connection signal="input_event" from="PopupArea" to="." method="_on_popup_area_input_event"]

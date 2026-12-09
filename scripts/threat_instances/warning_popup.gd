@@ -71,3 +71,10 @@ func kill():
 	threats.set_meta("Enabled", 0)
 	removal_delay = 1
 	ui.flash()
+
+func _on_popup_area_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
+	if amber.just_shot():
+		if activated:
+			set_to_leave = true
+		else:
+			kill()
