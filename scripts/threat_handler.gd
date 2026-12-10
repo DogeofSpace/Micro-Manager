@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 		time_til_threat -= delta
 	elif current_activable_threats:
 		var threat_to_activate = current_activable_threats.pick_random()
-		while threat_to_activate == most_recent_threat:
+		while threat_to_activate == most_recent_threat and current_activable_threats.size() > 1:
 			threat_to_activate = current_activable_threats.pick_random()
 		most_recent_threat = threat_to_activate
 		threats.find_child(threat_names[threat_to_activate - 1], true, false).activate()

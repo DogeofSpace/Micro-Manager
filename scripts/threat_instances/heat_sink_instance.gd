@@ -16,13 +16,15 @@ func _ready() -> void:
 	scale = Vector2()
 
 func _process(delta: float) -> void:
-	position = screen_size
+	if position != screen_size:
+		position = screen_size
 	
 	if not threats.get_meta("Enabled"):
 		set_to_leave = true
 	
 	if time_since_pull < 0.5:
 		lever.play("Pull")
+		pass
 	else:
 		lever.play("Idle")
 	
