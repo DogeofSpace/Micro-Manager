@@ -25,6 +25,9 @@ var current_threats := [
 	
 ]
 
+func _ready() -> void:
+	player.camera.position.y = -300
+
 func load_level():
 	if level.get_child_count():
 		level.remove_child(level.get_child(0))
@@ -39,3 +42,11 @@ func load_level():
 	player.global_position = level.get_child(0).find_child("SpawnPoint").global_position
 	player.control = 1
 	player.camera.limit_enabled = true
+
+func start_game(tut : bool):
+	load_level()
+	if not tut:
+		player.global_position = level.get_child(0).find_child("End Trigger").global_position + Vector2(0, -150)
+	player.control = true
+	player.y_frozen = false
+	player.cam_frozen = false

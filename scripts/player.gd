@@ -13,6 +13,7 @@ var state := "Idle"
 var time_since_jump := 999.9
 var control := false
 var y_frozen := true
+var cam_frozen := true
 var dead := false
 
 func _physics_process(delta: float) -> void:
@@ -80,7 +81,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0
 	move_and_slide()
 	
-	camera.position += ((velocity/10) - camera.position)/8
+	if not cam_frozen:
+		camera.position += ((velocity/10) - camera.position)/20
 	animated_sprite.play(state)
 	if state == "Run":
 		animated_sprite.speed_scale = abs(velocity.x / 100)

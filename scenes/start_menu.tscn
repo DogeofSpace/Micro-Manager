@@ -169,5 +169,7 @@ text = "BACK"
 libraries/ = SubResource("AnimationLibrary_uojun")
 autoplay = &"Start Menu"
 
+[connection signal="pressed" from="MarginContainer/VBoxContainer/TutButton" to="." method="_on_tut_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/NoTutButton" to="." method="_on_no_tut_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="animation_finished" from="Start Menu Animation" to="." method="_on_start_menu_animation_animation_finished"]

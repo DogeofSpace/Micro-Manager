@@ -2,6 +2,8 @@ extends Control
 
 @onready var ui: Control = $".."
 @onready var menu_animation: AnimationPlayer = $"Start Menu Animation"
+@onready var game: Node2D = $/root/Game
+
 
 var will_delete := false
 
@@ -17,3 +19,13 @@ func close_this_menu():
 func _on_start_menu_animation_animation_finished(_anim_name: StringName) -> void:
 	if will_delete:
 		self.queue_free()
+
+
+func _on_tut_button_pressed() -> void:
+	close_this_menu()
+	game.start_game(true)
+
+
+func _on_no_tut_button_pressed() -> void:
+	close_this_menu()
+	game.start_game(false)
