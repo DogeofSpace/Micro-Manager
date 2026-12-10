@@ -663,6 +663,7 @@ layout_mode = 1
 layer = -1
 
 [node name="TextureRect" type="TextureRect" parent="Background" unique_id=757655794]
+modulate = Color(0.90186185, 0.90186185, 0.90186185, 1)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

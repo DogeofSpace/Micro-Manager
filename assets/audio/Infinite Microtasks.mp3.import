@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dnfmrjlhkuyjy"
+path="res://.godot/imported/Infinite Microtasks.mp3-0ecdac8fa32d8adf4b12a7e586e1a3b2.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Infinite Microtasks.mp3"
+dest_files=["res://.godot/imported/Infinite Microtasks.mp3-0ecdac8fa32d8adf4b12a7e586e1a3b2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
