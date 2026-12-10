@@ -1,6 +1,6 @@
 extends Area2D
 
-
+@onready var music: AudioStreamPlayer = $/root/Game/Music
 @onready var player: CharacterBody2D = $/root/Game/Player
 @onready var threats: Node2D = get_parent().find_child("Threats")
 @onready var ui: Control = $/root/Game/UICanvas/UI
@@ -14,6 +14,7 @@ func _on_body_entered(_body: Node2D) -> void:
 	player.camera.limit_enabled = false
 	ui.overlay = true
 	ui.show_win_screen()
+	music.stop()
 
 func _process(_delta: float) -> void:
 	if triggered:

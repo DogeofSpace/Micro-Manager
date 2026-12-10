@@ -10,6 +10,7 @@ extends Control
 @onready var threat_selection: HBoxContainer = $WinUI/VBoxContainer/ThreatSelection
 @onready var win_message: Label = $WinUI/VBoxContainer/WinMessage
 @onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
+@onready var music: AudioStreamPlayer = $"../../Music"
 
 var menus := {
 	"Main Menu" : preload("res://scenes/main_menu.tscn"),
@@ -48,6 +49,7 @@ func show_death_screen():
 	death_ui.visible = true
 	overlay = true
 	amber.disable()
+	music.stop()
 
 func show_win_screen():
 	ui_fade.play("Win")

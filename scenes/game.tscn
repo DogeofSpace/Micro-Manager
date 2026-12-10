@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cxt0gi46yjyb" path="res://assets/AMBER.png" id="4_lbhrr"]
 [ext_resource type="Script" uid="uid://c586pg61j48et" path="res://scripts/amber.gd" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://cs714u8en4s0l" path="res://scenes/main_menu.tscn" id="6_p57ef"]
+[ext_resource type="AudioStream" uid="uid://dnfmrjlhkuyjy" path="res://assets/audio/Infinite Microtasks.mp3" id="8_0tnpc"]
 [ext_resource type="Texture2D" uid="uid://b5abx421rbj1j" path="res://assets/CyberScape.png" id="8_gee14"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s7oqe"]
@@ -670,6 +671,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("8_gee14")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1299007588]
+stream = ExtResource("8_0tnpc")
+volume_db = -10.0
 
 [connection signal="mouse_entered" from="UICanvas/UI/AMBERPort/PortArea" to="UICanvas/UI/AMBER" method="_on_port_area_mouse_entered"]
 [connection signal="mouse_exited" from="UICanvas/UI/AMBERPort/PortArea" to="UICanvas/UI/AMBER" method="_on_port_area_mouse_exited"]
