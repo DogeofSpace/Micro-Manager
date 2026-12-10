@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ldnrodmb2str"
-path="res://.godot/imported/Wooden Frame.png-5b165cb0aac248f12c359c33a3e76abd.ctex"
+uid="uid://d3t3qqkaf3aka"
+path="res://.godot/imported/Cyber Wall.png-5f522ff504f335db599dddef97b7c4fa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Wooden Frame.png"
-dest_files=["res://.godot/imported/Wooden Frame.png-5b165cb0aac248f12c359c33a3e76abd.ctex"]
+source_file="res://assets/Cyber Wall.png"
+dest_files=["res://.godot/imported/Cyber Wall.png-5f522ff504f335db599dddef97b7c4fa.ctex"]
 
 [params]
 
