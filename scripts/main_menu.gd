@@ -17,3 +17,6 @@ func _on_main_menu_animation_animation_finished(_anim_name: StringName) -> void:
 func close_this_menu():
 	menu_animation.play_backwards("Main Menu")
 	will_delete = true
+
+func _on_exit_button_pressed() -> void:
+	get_tree().quit()
