@@ -82,7 +82,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if not cam_frozen:
-		camera.position += ((velocity/10) - camera.position)/20
+		camera.position += ((velocity  * Vector2(2, 1)/10) - camera.position)/20
 	animated_sprite.play(state)
 	if state == "Run":
 		animated_sprite.speed_scale = abs(velocity.x / 100)
