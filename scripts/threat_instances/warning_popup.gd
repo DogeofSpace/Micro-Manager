@@ -47,7 +47,7 @@ func _process(delta: float) -> void:
 		if activated and time_elapsed > 5.0:
 			kill()
 	elif removal_delay == 0.0:
-		scale += (scale - Vector2.ONE * 1.02) /20
+		scale += (scale - Vector2.ONE * 1.05) /20
 		if scale.x <= 0:
 			self.queue_free()
 	else:
