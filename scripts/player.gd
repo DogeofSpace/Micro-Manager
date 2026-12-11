@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var slide_cast: RayCast2D = $SlideCast
 @onready var ui: Control = $/root/Game/UICanvas/UI
+@onready var sfx_death: AudioStreamPlayer = $"Sfx Death"
 
 const MAX_SPEED = 1000.0
 const JUMP_VELOCITY = -400.0
@@ -110,6 +111,7 @@ func death():
 	dead = true
 	control = false
 	y_frozen = true
+	sfx_death.play()
 	ui.show_death_screen()
 
 func set_hit_smol():

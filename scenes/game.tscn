@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://c586pg61j48et" path="res://scripts/amber.gd" id="5_iywne"]
 [ext_resource type="Texture2D" uid="uid://8hj4k8ygj482" path="res://assets/Amber Spark.png" id="6_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://cs714u8en4s0l" path="res://scenes/main_menu.tscn" id="6_p57ef"]
+[ext_resource type="AudioStream" uid="uid://cws05gwti26k7" path="res://assets/audio/Shoot.wav" id="7_vtaks"]
 [ext_resource type="AudioStream" uid="uid://dnfmrjlhkuyjy" path="res://assets/audio/Infinite Microtasks.mp3" id="8_0tnpc"]
 [ext_resource type="Texture2D" uid="uid://b5abx421rbj1j" path="res://assets/CyberScape.png" id="8_gee14"]
 
@@ -700,6 +701,9 @@ sprite_frames = SubResource("SpriteFrames_troyc")
 animation = &"Spark"
 autoplay = "Spark"
 frame_progress = 0.77999336
+
+[node name="Sfx Shoot" type="AudioStreamPlayer" parent="UICanvas/UI/AMBER" unique_id=953936325]
+stream = ExtResource("7_vtaks")
 
 [node name="Main Menu" parent="UICanvas/UI" unique_id=409456520 instance=ExtResource("6_p57ef")]
 layout_mode = 1

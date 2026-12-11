@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://1bfvvai08hwd" path="res://scripts/threat_instances/mine_instance.gd" id="1_ufa5x"]
 [ext_resource type="Texture2D" uid="uid://dpv1d8v7qiaji" path="res://assets/Bunny.png" id="2_qna2e"]
 [ext_resource type="Texture2D" uid="uid://cgm13r01g08vd" path="res://assets/Mine.png" id="2_ufa5x"]
+[ext_resource type="Texture2D" uid="uid://cxyqedk7olgh4" path="res://assets/Smoke.png" id="4_x12n4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eopow"]
 atlas = ExtResource("2_qna2e")
@@ -51,7 +52,26 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s7oqe"]
-radius = 93.0215
+radius = 85.37564
+
+[sub_resource type="Curve" id="Curve_x12n4"]
+_data = [Vector2(0, 0.6517858), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qna2e"]
+curve = SubResource("Curve_x12n4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s7oqe"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+angular_velocity_min = -100.000015
+angular_velocity_max = 99.999985
+gravity = Vector3(0, 0, 0)
+scale_min = 2.0
+scale_max = 3.0
+alpha_curve = SubResource("CurveTexture_qna2e")
 
 [node name="MineInstance" type="Node2D" unique_id=811178263]
 z_index = -1
@@ -67,4 +87,12 @@ animation = &"Idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1172016665]
 shape = SubResource("CircleShape2D_s7oqe")
 
+[node name="Smoke Particles" type="GPUParticles2D" parent="." unique_id=1012294106]
+emitting = false
+texture = ExtResource("4_x12n4")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_s7oqe")
+
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="finished" from="Smoke Particles" to="." method="_on_smoke_particles_finished"]

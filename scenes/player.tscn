@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dfblwrhlutye0" path="res://assets/Lil Guy.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://b84c31plhcwp2" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://bka136kpnu0fh" path="res://assets/audio/hitHurt.wav" id="3_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rej77"]
 size = Vector2(20, 50)
@@ -144,3 +145,7 @@ limit_bottom = 700
 [node name="SlideCast" type="RayCast2D" parent="." unique_id=1947963192]
 position = Vector2(0, -3)
 target_position = Vector2(0, -35)
+
+[node name="Sfx Death" type="AudioStreamPlayer" parent="." unique_id=1009764406]
+stream = ExtResource("3_qhqgy")
+volume_db = -5.0

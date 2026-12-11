@@ -6,6 +6,7 @@ extends Node2D
 @onready var face: AnimatedSprite2D = $Visuals/Face
 @onready var port_sprite: TextureRect = $"../AMBERPort/PortSprite"
 @onready var amber_spark: AnimatedSprite2D = $AmberSpark
+@onready var sfx_shoot: AudioStreamPlayer = $"Sfx Shoot"
 
 var attached := false
 var target_pos := Vector2()
@@ -115,6 +116,7 @@ func shoot():
 	add_child(shoot_particles_inst)
 	shoot_particles_inst.position = mouse_pos - position
 	shoot_particles_inst.play()
+	sfx_shoot.play()
 
 func disable():
 	energy = 7

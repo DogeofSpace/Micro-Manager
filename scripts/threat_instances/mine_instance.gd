@@ -6,12 +6,15 @@ extends Node2D
 @onready var threats: Node2D = $/root/Game/Level.get_child(0).find_child("Threats")
 @onready var ui: Control = $/root/Game/UICanvas/UI
 @onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
+@onready var smoke_particles: GPUParticles2D = $"Smoke Particles"
+@onready var area_2d: Area2D = $Area2D
 
 var start_pos : Vector2
 var end_pos : Vector2
 var rot_vel := randf_range(-1, 1)
 var time_elapsed := 0.0
 var harmless := false
+var gone := false
 
 func _ready() -> void:
 	rotation_degrees = randi_range(-180, 180)
@@ -19,6 +22,9 @@ func _ready() -> void:
 	end_pos = Vector2(screen_size.x - randi_range(100, 300), randi_range(100, screen_size.y -100))
 
 func _process(delta: float) -> void:
+	if gone:
+		return
+	
 	rotate(rot_vel*delta)
 	rot_vel *= pow(0.4, delta)
 	position += (end_pos - position) / 30
@@ -47,4 +53,11 @@ func _process(delta: float) -> void:
 
 func _on_area_2d_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
 	if amber.just_shot():
-		self.queue_free()
+		animated_sprite.queue_free()
+		area_2d.queue_free()
+		smoke_particles.emitting = true
+		gone = true
+
+
+func _on_smoke_particles_finished() -> void:
+	self.queue_free()
