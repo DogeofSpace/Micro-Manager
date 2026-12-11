@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7428sx2kyn0h"]
 
 [ext_resource type="Script" uid="uid://bbioyogccg8dv" path="res://scripts/start_menu.gd" id="1_ouf4f"]
+[ext_resource type="Texture2D" uid="uid://csckpcdxwsaul" path="res://assets/New Game.png" id="2_thu50"]
 
 [sub_resource type="Animation" id="Animation_ekxnf"]
 length = 0.001
@@ -39,6 +40,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(-150, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MarginContainer/VBoxContainer/Title/Title:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
 }
 
 [sub_resource type="Animation" id="Animation_l6cm7"]
@@ -92,6 +105,18 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(-1000, 0), Vector2(0, 0)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MarginContainer/VBoxContainer/Title/Title:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.033333335, 0.43333334),
+"transitions": PackedFloat32Array(0.4, 1),
+"update": 0,
+"values": [Vector2(-500, 9), Vector2(223, 9.000004)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_uojun"]
 _data = {
@@ -118,7 +143,7 @@ grow_vertical = 2
 theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 300
-theme_override_constants/margin_bottom = 100
+theme_override_constants/margin_bottom = 50
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=796382460]
 layout_mode = 2
@@ -127,6 +152,12 @@ theme_override_constants/separation = 20
 [node name="Title" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1467589941]
 layout_mode = 2
 size_flags_vertical = 3
+size_flags_stretch_ratio = 1.42
+
+[node name="Title" type="Sprite2D" parent="MarginContainer/VBoxContainer/Title" unique_id=518691140]
+position = Vector2(223, 9.000004)
+scale = Vector2(0.94874996, 0.94874996)
+texture = ExtResource("2_thu50")
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1117738807]
 layout_mode = 2
@@ -152,7 +183,6 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 offset_transform_enabled = true
-offset_transform_position = Vector2(-1000, 0)
 theme_override_font_sizes/font_size = 50
 text = "NAH"
 
