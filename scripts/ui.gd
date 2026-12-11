@@ -58,6 +58,9 @@ func show_win_screen():
 	if game.current_level == 0:
 		win_message.text = "ARE YOU READY?"
 		buttons = 1
+	elif game.current_level == 5:
+		win_message.text = "THE END?"
+		buttons = 1
 	else:
 		win_message.text = "PICK YOUR POISON"
 		buttons = 3
@@ -71,6 +74,8 @@ func show_win_screen():
 func _on_continue_button_button_down() -> void:
 	game.current_level += 1
 	game.current_threats.append(selected_threat)
+	if selected_threat == 7:
+		game.current_threats = []
 	game.load_level()
 	ui_fade.play_backwards("Win")
 	overlay = false
@@ -90,13 +95,17 @@ func get_new_threat():
 		return
 	if game.current_level == 0:
 		button_threat = 0
-	available_threats.erase(button_threat)
-	#if button_threat == 0:
+	elif game.current_level == 5:
+		button_threat = 7
+	if available_threats.has(button_threat):
+		available_threats.erase(button_threat)
 	return load("res://resources/Threat " + str(button_threat) +".tres")
-	#return load("res://resources/Threat " + "5" +".tres")
 
 func flash():
 	light_overlay.color.a = 1.0
 
 func open_menu(menu_name : String):
 	add_child(menus.get(menu_name).instantiate())
+
+func credits():
+	add_child(preload("res://scenes/credits.tscn").instantiate())

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://fg7yivl8kolx"]
+
+[ext_resource type="Texture2D" uid="uid://ch275wechiywv" path="res://assets/Shutdown.png" id="1_6bana"]
+[ext_resource type="Script" uid="uid://du3j4pmobuje5" path="res://scripts/shutdown_button.gd" id="1_bkd4t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ssus"]
+size = Vector2(336, 145)
+
+[node name="ShutdownButton" type="Node2D" unique_id=1802539908]
+script = ExtResource("1_bkd4t")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1189203517]
+scale = Vector2(3, 3)
+texture = ExtResource("1_6bana")
+
+[node name="ButtonArea" type="Area2D" parent="." unique_id=678928230]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonArea" unique_id=239511790]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_3ssus")
+
+[connection signal="input_event" from="ButtonArea" to="." method="_on_button_area_input_event"]

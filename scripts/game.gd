@@ -2,8 +2,9 @@ extends Node2D
 
 @onready var level: Node2D = $Level
 @onready var player: CharacterBody2D = $Player
+@onready var background: TextureRect = $Background/Background
 
-var current_level := 0
+var current_level := 5
 var levels := [
 	preload("res://scenes/levels/level_0.tscn"),
 	preload("res://scenes/levels/level_1.tscn"),
@@ -11,6 +12,7 @@ var levels := [
 	preload("res://scenes/levels/level_3.tscn"),
 	preload("res://scenes/levels/level_4.tscn"),
 	preload("res://scenes/levels/level_5.tscn"),
+	preload("res://scenes/levels/level_6.tscn"),
 ]
 
 var threats := [
@@ -27,6 +29,14 @@ var current_threats := [
 
 func _ready() -> void:
 	player.camera.position.y = -300
+
+func _process(_delta: float) -> void:
+	if current_level == 6:
+		var target_background_brightness : float = 0.9 - ((player.global_position.y + 372) * (0.5/300))
+		if background.modulate.v > target_background_brightness:
+			background.modulate.v = target_background_brightness
+	else:
+		background.modulate.v = 0.9
 
 func load_level():
 	if level.get_child_count():
@@ -50,3 +60,6 @@ func start_game(tut : bool):
 	player.control = true
 	player.y_frozen = false
 	player.cam_frozen = false
+
+func deload_level():
+	level.remove_child(level.get_child(0))

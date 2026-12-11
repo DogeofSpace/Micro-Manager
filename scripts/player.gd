@@ -95,6 +95,7 @@ func _physics_process(delta: float) -> void:
 	
 	if global_position.y > 1000 and not control:
 		global_position.y -= 128
+	
 
 func boost(power: int):
 	if facing_direction > 0 and velocity.x < power:
