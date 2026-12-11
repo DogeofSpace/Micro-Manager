@@ -11,6 +11,7 @@ extends Control
 @onready var win_message: Label = $WinUI/VBoxContainer/WinMessage
 @onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
 @onready var music: AudioStreamPlayer = $"../../Music"
+@onready var player: CharacterBody2D = $"../../Player"
 
 var menus := {
 	"Main Menu" : preload("res://scenes/main_menu.tscn"),
@@ -41,7 +42,15 @@ func _process(_delta: float) -> void:
 
 
 func _on_restart_button_button_down() -> void:
-	get_tree().reload_current_scene()
+	game.current_level = 1
+	death_ui.visible = false
+	overlay = false
+	player.y_frozen = false
+	player.visible = true
+	player.control = true
+	player.state = "Slide Kick"
+	game.load_level()
+	player.velocity.y = 1000
 
 func show_death_screen():
 	ui_fade.play("Death")
