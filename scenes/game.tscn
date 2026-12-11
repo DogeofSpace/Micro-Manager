@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ebia3yvsddsf" path="res://scripts/ui.gd" id="3_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://cxt0gi46yjyb" path="res://assets/AMBER.png" id="4_lbhrr"]
 [ext_resource type="Script" uid="uid://c586pg61j48et" path="res://scripts/amber.gd" id="5_iywne"]
+[ext_resource type="Texture2D" uid="uid://g7bafddvxh7s" path="res://assets/Glitch Message.png" id="5_kvpfn"]
 [ext_resource type="Texture2D" uid="uid://8hj4k8ygj482" path="res://assets/Amber Spark.png" id="6_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://cs714u8en4s0l" path="res://scenes/main_menu.tscn" id="6_p57ef"]
 [ext_resource type="AudioStream" uid="uid://cws05gwti26k7" path="res://assets/audio/Shoot.wav" id="7_vtaks"]
@@ -658,6 +659,27 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_iywne")
 disabled = true
 text = "CONTINUE"
 
+[node name="CenterContainer" type="CenterContainer" parent="UICanvas/UI" unique_id=1301464708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Glitch Message" type="Control" parent="UICanvas/UI/CenterContainer" unique_id=1301740567]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Glitch Message" type="Sprite2D" parent="UICanvas/UI/CenterContainer/Glitch Message" unique_id=1454522202]
+visible = false
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("5_kvpfn")
+
+[node name="Glitch Message Timer" type="Timer" parent="UICanvas/UI/CenterContainer/Glitch Message" unique_id=1852757223]
+wait_time = 3.0
+
 [node name="UIFade" type="AnimationPlayer" parent="UICanvas/UI" unique_id=1164162352]
 libraries/ = SubResource("AnimationLibrary_iywne")
 
@@ -728,5 +750,6 @@ volume_db = -10.0
 [connection signal="mouse_exited" from="UICanvas/UI/AMBERPort/PortArea" to="UICanvas/UI/AMBER" method="_on_port_area_mouse_exited"]
 [connection signal="button_down" from="UICanvas/UI/DeathUI/VBoxContainer/RestartButton" to="UICanvas/UI" method="_on_restart_button_button_down"]
 [connection signal="button_down" from="UICanvas/UI/WinUI/VBoxContainer/ContinueButton" to="UICanvas/UI" method="_on_continue_button_button_down"]
+[connection signal="timeout" from="UICanvas/UI/CenterContainer/Glitch Message/Glitch Message Timer" to="UICanvas/UI" method="_on_glitch_message_timer_timeout"]
 [connection signal="mouse_entered" from="UICanvas/UI/AMBER/Area" to="UICanvas/UI/AMBER" method="_on_area_mouse_entered"]
 [connection signal="mouse_exited" from="UICanvas/UI/AMBER/Area" to="UICanvas/UI/AMBER" method="_on_area_mouse_exited"]

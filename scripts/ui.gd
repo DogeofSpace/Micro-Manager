@@ -12,6 +12,8 @@ extends Control
 @onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
 @onready var music: AudioStreamPlayer = $"../../Music"
 @onready var player: CharacterBody2D = $"../../Player"
+@onready var glitch_message: Sprite2D = $"CenterContainer/Glitch Message/Glitch Message"
+@onready var glitch_message_timer: Timer = $"CenterContainer/Glitch Message/Glitch Message Timer"
 
 var menus := {
 	"Main Menu" : preload("res://scenes/main_menu.tscn"),
@@ -23,6 +25,7 @@ var overlay_alp := 0.0
 var overlay = false
 var available_threats := range(1, 7)
 var selected_threat := -1
+var glitch_message_show := false
 
 func _ready() -> void:
 	death_ui.visible = false
@@ -39,6 +42,20 @@ func _process(_delta: float) -> void:
 	
 	if selected_threat > -1:
 		continue_button.disabled = false
+	
+	if glitch_message.visible:
+		glitch_message.position = Vector2(randf_range(-5,5), randf_range(-5,5))
+		glitch_message.rotation_degrees = randf_range(-2,2)
+	
+	if glitch_message_show:
+		glitch_message.visible = true
+		glitch_message.scale += (Vector2.ONE * 0.8 - glitch_message.scale) / 15
+	elif glitch_message.visible:
+		glitch_message.scale += (glitch_message.scale - Vector2.ONE * 0.8 * 1.05) / 15
+		if glitch_message.scale.x <= 0:
+			glitch_message.scale = Vector2()
+			glitch_message.visible = false
+
 
 
 func _on_restart_button_button_down() -> void:
@@ -119,3 +136,11 @@ func open_menu(menu_name : String):
 
 func credits():
 	add_child(preload("res://scenes/credits.tscn").instantiate())
+
+func level_started():
+	glitch_message.scale = Vector2()
+	glitch_message_show = true
+	glitch_message_timer.start()
+
+func _on_glitch_message_timer_timeout() -> void:
+	glitch_message_show = false
