@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 	screen_size = get_viewport().get_visible_rect().size
 	var speed = 150
 	if activated:
-		speed = 250
+		speed = 400
 	
 	if not threats.get_meta("Enabled"):
 		set_to_leave = true
