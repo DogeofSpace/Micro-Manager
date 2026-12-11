@@ -5,7 +5,14 @@ extends CharacterBody2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var slide_cast: RayCast2D = $SlideCast
 @onready var ui: Control = $/root/Game/UICanvas/UI
+
 @onready var sfx_death: AudioStreamPlayer = $"Sfx Death"
+@onready var sfx_jump: AudioStreamPlayer = $"Sfx Jump"
+@onready var sfx_slide_start: AudioStreamPlayer = $"Sfx Slide Start"
+@onready var sfx_slide_loop: AudioStreamPlayer = $"Sfx Slide Loop"
+@onready var sfx_slide_kick: AudioStreamPlayer = $"Sfx Slide Kick"
+@onready var sfx_step: AudioStreamPlayer = $"Sfx Step"
+@onready var sfx_dive: AudioStreamPlayer = $"Sfx Dive"
 
 const MAX_SPEED = 1000.0
 const JUMP_VELOCITY = -400.0
@@ -16,6 +23,7 @@ var control := false
 var y_frozen := true
 var cam_frozen := true
 var dead := false
+var time_to_next_step := 1.0
 
 func _physics_process(delta: float) -> void:
 	
@@ -31,8 +39,10 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP_VELOCITY
 			velocity.x += 10
 			velocity.x *= 1.1
+			sfx_slide_kick.play()
 		else:
 			velocity.y = JUMP_VELOCITY - pow(abs(velocity.x) / 2, 0.8)
+			sfx_jump.play()
 	
 	var direction := Input.get_axis("Move Left", "Move Right") * int(control)
 	if abs(velocity.x) < 50:
@@ -42,6 +52,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		if (Input.is_action_just_pressed("Slide") or (Input.is_action_pressed("Slide") and state != "Slide")) and control:
 			boost(300)
+			sfx_slide_start.play()
 		
 		if (Input.is_action_pressed("Slide") or slide_cast.is_colliding()) and control:
 			if not time_since_jump < 0.1:
@@ -71,7 +82,17 @@ func _physics_process(delta: float) -> void:
 				if Input.is_action_just_pressed("Slide") and control:
 					state = "Dive"
 					velocity.y = -50
+					sfx_dive.play()
 					boost(400)
+	
+	if is_on_floor() and state == "Slide":
+		if not sfx_slide_loop.playing:
+			sfx_slide_loop.play()
+	else:
+		sfx_slide_loop.stop()
+	
+	sfx_slide_loop.pitch_scale = max(abs(velocity.x)/300, 0.01)
+	sfx_slide_loop.volume_linear = abs(velocity.x)/2000
 	
 	if state == "Dive":
 		set_hit_smol()
@@ -87,6 +108,11 @@ func _physics_process(delta: float) -> void:
 	animated_sprite.play(state)
 	if state == "Run":
 		animated_sprite.speed_scale = abs(velocity.x / 100)
+		time_to_next_step -= delta * abs(velocity.x) / 50
+		if time_to_next_step <= 0.0:
+			time_to_next_step = 1
+			sfx_step.pitch_scale = randf_range(0.95, 1.05)
+			sfx_step.play()
 	else:
 		animated_sprite.speed_scale = 1
 	
