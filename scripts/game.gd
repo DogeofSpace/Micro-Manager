@@ -63,3 +63,9 @@ func start_game(tut : bool):
 
 func deload_level():
 	level.remove_child(level.get_child(0))
+
+func reset():
+	current_level = 0
+	player.visible = true
+	player.camera.position.y = -300
+	player.cam_frozen = true

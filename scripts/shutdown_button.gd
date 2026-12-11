@@ -18,6 +18,8 @@ func _process(_delta: float) -> void:
 func _on_button_area_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
 	if amber.just_shot():
 		ui.flash()
+		player.y_frozen = true
+		player.control = false
 		player.visible = false
 		amber.disable()
 		amber.visible = false
