@@ -49,6 +49,7 @@ func _on_restart_button_button_down() -> void:
 	player.visible = true
 	player.control = true
 	player.state = "Slide Kick"
+	game.current_threats = [0]
 	game.load_level()
 	player.velocity.y = 1000
 
