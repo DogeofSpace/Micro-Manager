@@ -3,9 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dfblwrhlutye0" path="res://assets/Lil Guy.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://b84c31plhcwp2" path="res://scripts/player.gd" id="1_g2els"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s7oqe"]
-radius = 12.0
-height = 48.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rej77"]
+size = Vector2(20, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
 atlas = ExtResource("1_3vyb7")
@@ -131,7 +130,7 @@ script = ExtResource("1_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=358499693]
 position = Vector2(0, -25)
-shape = SubResource("CapsuleShape2D_s7oqe")
+shape = SubResource("RectangleShape2D_rej77")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1791585712]
 position = Vector2(0, -29)

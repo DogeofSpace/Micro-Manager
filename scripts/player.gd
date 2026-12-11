@@ -112,9 +112,9 @@ func death():
 	ui.show_death_screen()
 
 func set_hit_smol():
-	collision_shape.shape.height = 20
-	collision_shape.position.y = -11
+	collision_shape.shape.size.y = 25
+	collision_shape.position.y = -12.5
 
 func set_hit_norm():
-	collision_shape.shape.height = 48
+	collision_shape.shape.size.y = 50
 	collision_shape.position.y = -25
