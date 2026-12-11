@@ -5,6 +5,7 @@ extends Node2D
 @onready var battery: AnimatedSprite2D = $Visuals/Battery
 @onready var face: AnimatedSprite2D = $Visuals/Face
 @onready var port_sprite: TextureRect = $"../AMBERPort/PortSprite"
+@onready var amber_spark: AnimatedSprite2D = $AmberSpark
 
 var attached := false
 var target_pos := Vector2()
@@ -18,11 +19,13 @@ var time_since_shoot := 999.9
 var time_since_awake := 999.9
 var enabled := false
 var entire_scale := 0.0
+var mouse_pos : Vector2
 
 func _process(delta: float) -> void:
 	
 	time_since_awake += delta
 	time_since_shoot += delta
+	mouse_pos = get_viewport().get_mouse_position()
 	
 	if attached:
 		if time_since_awake < 0.3:
@@ -31,26 +34,28 @@ func _process(delta: float) -> void:
 			state = "Idle"
 		else:
 			state = "Eepy"
-		var mouse_pos = get_viewport().get_mouse_position()
 		target_pos.x = 104
 		target_pos.y = mouse_pos.y/3 + 300
 		target_size = 1.0
 		if not port_hover:
-			var ray_points := amber_ray.points
 			amber_ray.visible = true
-			ray_points[1] = mouse_pos - position
-			amber_ray.points = ray_points
-			amber_ray.default_color.s += (0.85 - amber_ray.default_color.s)/20
+			amber_spark.visible = true
+			set_ray_pos()
+			amber_spark.rotate(delta * 3)
 			if energy:
-				amber_ray.width += (10 - amber_ray.width)/20
+				amber_ray.width += (7 - amber_ray.width)/20
+				amber_spark.scale += (Vector2.ONE * 3.0 - amber_spark.scale) / 30
 			else:
-				amber_ray.width += (0 - amber_ray.width)/20
+				power_down_ray()
+			
 			if Input.is_action_just_pressed("Interact"):
 				shoot()
 		else:
-			amber_ray.visible = false
+			power_down_ray()
+			set_ray_pos()
 	else:
 		amber_ray.visible = false
+		amber_spark.visible = false
 		target_pos = Vector2.ONE * 104
 		if hover and enabled:
 			target_size = 1.1
@@ -104,7 +109,12 @@ func shoot():
 	time_since_shoot = 0.0
 	energy -= 1
 	amber_ray.default_color.s = 0.01
-	amber_ray.width = 20
+	amber_ray.width = 15
+	amber_spark.scale = Vector2.ONE * 6.0
+	var shoot_particles_inst := preload("res://scenes/particles/shoot_particles.tscn").instantiate()
+	add_child(shoot_particles_inst)
+	shoot_particles_inst.position = mouse_pos - position
+	shoot_particles_inst.play()
 
 func disable():
 	energy = 7
@@ -131,3 +141,14 @@ func just_shot():
 		return true
 	else:
 		return false 
+
+func set_ray_pos():
+	amber_spark.position = mouse_pos - position
+	var ray_points := amber_ray.points
+	ray_points[1] = mouse_pos - position
+	amber_ray.points = ray_points
+	amber_ray.default_color.s += (0.85 - amber_ray.default_color.s)/20
+
+func power_down_ray():
+	amber_ray.width += (0 - amber_ray.width)/20
+	amber_spark.scale += (Vector2() - amber_spark.scale) / 30

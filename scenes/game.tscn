@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://ebia3yvsddsf" path="res://scripts/ui.gd" id="3_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://cxt0gi46yjyb" path="res://assets/AMBER.png" id="4_lbhrr"]
 [ext_resource type="Script" uid="uid://c586pg61j48et" path="res://scripts/amber.gd" id="5_iywne"]
+[ext_resource type="Texture2D" uid="uid://8hj4k8ygj482" path="res://assets/Amber Spark.png" id="6_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://cs714u8en4s0l" path="res://scenes/main_menu.tscn" id="6_p57ef"]
 [ext_resource type="AudioStream" uid="uid://dnfmrjlhkuyjy" path="res://assets/audio/Infinite Microtasks.mp3" id="8_0tnpc"]
 [ext_resource type="Texture2D" uid="uid://b5abx421rbj1j" path="res://assets/CyberScape.png" id="8_gee14"]
@@ -454,6 +455,42 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7fydh"]
 size = Vector2(96, 96)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ca42v"]
+atlas = ExtResource("6_0tnpc")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rysoc"]
+atlas = ExtResource("6_0tnpc")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssvqc"]
+atlas = ExtResource("6_0tnpc")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_264po"]
+atlas = ExtResource("6_0tnpc")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_troyc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ca42v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rysoc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssvqc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_264po")
+}],
+"loop": 1,
+"name": &"Spark",
+"speed": 11.0
+}]
+
 [node name="Game" type="Node2D" unique_id=667015002]
 script = ExtResource("1_lnu2h")
 
@@ -624,7 +661,6 @@ text = "CONTINUE"
 libraries/ = SubResource("AnimationLibrary_iywne")
 
 [node name="AMBER" type="Node2D" parent="UICanvas/UI" unique_id=1374919622]
-visible = false
 z_index = 3
 position = Vector2(104, 104)
 script = ExtResource("5_iywne")
@@ -656,6 +692,14 @@ visible = false
 z_index = -1
 points = PackedVector2Array(0, 0, 307, 60)
 default_color = Color(0.16000003, 0.65000015, 1, 1)
+
+[node name="AmberSpark" type="AnimatedSprite2D" parent="UICanvas/UI/AMBER" unique_id=957686432]
+visible = false
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_troyc")
+animation = &"Spark"
+autoplay = "Spark"
+frame_progress = 0.77999336
 
 [node name="Main Menu" parent="UICanvas/UI" unique_id=409456520 instance=ExtResource("6_p57ef")]
 layout_mode = 1

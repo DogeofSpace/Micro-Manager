@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dlj18jw8jvw0n"]
+
+[ext_resource type="Script" uid="uid://crn0idtt1klqe" path="res://scripts/spark_particles.gd" id="1_8q6je"]
+[ext_resource type="Texture2D" uid="uid://b1sy8vnq6olho" path="res://assets/Lil spark.png" id="2_wv1kd"]
+[ext_resource type="Texture2D" uid="uid://dwgtndgrlhx5x" path="res://assets/Shoot Ring.png" id="3_wv1kd"]
+
+[sub_resource type="Curve" id="Curve_vtaks"]
+_data = [Vector2(0, 1), 0.0, -4.263996, 0, 0, Vector2(1, 0), -0.68176705, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_7fydh"]
+curve = SubResource("Curve_vtaks")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s7oqe"]
+particle_flag_disable_z = true
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 180.0
+initial_velocity_min = 450.0
+initial_velocity_max = 550.0
+gravity = Vector3(0, 980, 0)
+damping_min = 19.743
+damping_max = 19.743
+scale_min = 3.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_7fydh")
+
+[sub_resource type="Curve" id="Curve_wv1kd"]
+_data = [Vector2(0, 1), 0.0, -1.0119976, 0, 0, Vector2(1, 0), -1.0064937, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_y3ye1"]
+curve = SubResource("Curve_wv1kd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7fydh"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 300.0
+initial_velocity_max = 300.0
+gravity = Vector3(0, 0, 0)
+scale_min = 15.0
+scale_max = 15.0
+scale_curve = SubResource("CurveTexture_y3ye1")
+
+[node name="Shoot Particles" type="Node2D" unique_id=1058705660]
+z_index = -1
+script = ExtResource("1_8q6je")
+
+[node name="Spark Particles" type="GPUParticles2D" parent="." unique_id=1833872804]
+emitting = false
+amount = 5
+texture = ExtResource("2_wv1kd")
+one_shot = true
+explosiveness = 0.8
+randomness = 0.3
+process_material = SubResource("ParticleProcessMaterial_s7oqe")
+
+[node name="Ring Particles" type="GPUParticles2D" parent="." unique_id=757571260]
+emitting = false
+amount = 200
+texture = ExtResource("3_wv1kd")
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_7fydh")

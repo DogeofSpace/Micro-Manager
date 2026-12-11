@@ -4,7 +4,7 @@ extends Node2D
 @onready var player: CharacterBody2D = $Player
 @onready var background: TextureRect = $Background/Background
 
-var current_level := 5
+var current_level := 0
 var levels := [
 	preload("res://scenes/levels/level_0.tscn"),
 	preload("res://scenes/levels/level_1.tscn"),
