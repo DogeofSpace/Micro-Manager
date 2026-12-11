@@ -1,9 +1,82 @@
 [gd_scene format=3 uid="uid://2qruggdg333o"]
 
+[sub_resource type="Animation" id="Animation_yeqti"]
+resource_name = "Credits"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 700), Vector2(0, -300)]
+}
+
+[sub_resource type="Animation" id="Animation_0bpdh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ckv8"]
+_data = {
+&"Credits": SubResource("Animation_yeqti"),
+&"RESET": SubResource("Animation_0bpdh")
+}
+
 [node name="Credits" type="Control" unique_id=1821310328]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = 0.02368164
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=825754998]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/separation = 100
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1592159112]
+layout_mode = 2
+theme_override_font_sizes/font_size = 80
+text = "YOU ESCAPED"
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=394415887]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 25
+text = "Thanks for playing!
+
+This game took so much effort in a short span of time to make.
+
+I guess since these are the credits I will credit https://clipart-library.com/clip-art/bunny-transparent-2.htm for the bunnies in the tutorial. Everything else is by me though.
+
+Good job on beating this honestly quite hard game and if you also made a game for the jam I wish you luck!"
+fit_content = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=83928244]
+libraries/ = SubResource("AnimationLibrary_2ckv8")
+autoplay = &"Credits"
