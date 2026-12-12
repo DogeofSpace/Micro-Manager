@@ -563,7 +563,7 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
 [node name="NoiseOverlay" type="TextureRect" parent="UICanvas/UI" unique_id=81444407]
-modulate = Color(1, 1, 1, 0.5058824)
+modulate = Color(1, 1, 1, 0)
 z_index = 10
 layout_mode = 1
 anchors_preset = 15
@@ -571,6 +571,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = SubResource("NoiseTexture2D_s7oqe")
 
 [node name="DeathUI" type="MarginContainer" parent="UICanvas/UI" unique_id=408757726]

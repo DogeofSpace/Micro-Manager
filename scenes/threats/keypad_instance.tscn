@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://crhu3p2hvsiyr" path="res://assets/audio/Ding.mp3" id="3_u83eo"]
 [ext_resource type="AudioStream" uid="uid://isx8om1cpgp3" path="res://assets/audio/Tick.wav" id="4_r1s2u"]
 [ext_resource type="AudioStream" uid="uid://d1fwmxnqkd25b" path="res://assets/audio/Church Bell.mp3" id="5_mqeyk"]
+[ext_resource type="AudioStream" uid="uid://b17cl724qitw8" path="res://assets/audio/Button Press.wav" id="6_r1s2u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cx1s5"]
 atlas = ExtResource("1_k7vks")
@@ -212,6 +213,10 @@ stream = ExtResource("4_r1s2u")
 
 [node name="Sfx Toll" type="AudioStreamPlayer" parent="." unique_id=1787964260]
 stream = ExtResource("5_mqeyk")
+
+[node name="Sfx Press" type="AudioStreamPlayer" parent="." unique_id=1767662931]
+stream = ExtResource("6_r1s2u")
+volume_db = 10.0
 
 [connection signal="input_event" from="ButtonArea1" to="." method="_on_button_area_1_input_event"]
 [connection signal="input_event" from="ButtonArea2" to="." method="_on_button_area_2_input_event"]

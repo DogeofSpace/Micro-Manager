@@ -117,7 +117,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0.033333335, 0.43333334),
 "transitions": PackedFloat32Array(0.4, 1),
 "update": 0,
-"values": [Vector2(-500, 9), Vector2(223, 9.000004)]
+"values": [Vector2(-500, 9), Vector2(250, 9)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_uojun"]
@@ -137,9 +137,12 @@ script = ExtResource("1_ouf4f")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1704266230]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -324.0
+offset_right = 1152.0
+offset_bottom = 324.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 50
@@ -157,6 +160,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 1.42
 
 [node name="Title" type="Sprite2D" parent="MarginContainer/VBoxContainer/Title" unique_id=518691140]
+position = Vector2(250, 9)
 scale = Vector2(0.94874996, 0.94874996)
 texture = ExtResource("2_thu50")
 

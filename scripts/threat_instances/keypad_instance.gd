@@ -6,9 +6,12 @@ extends Node2D
 @onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
 @onready var ui: Control = $/root/Game/UICanvas/UI
 @onready var base: AnimatedSprite2D = $Base
+
 @onready var sfx_ding: AudioStreamPlayer = $"Sfx Ding"
 @onready var sfx_tick: AudioStreamPlayer = $"Sfx Tick"
 @onready var sfx_toll: AudioStreamPlayer = $"Sfx Toll"
+@onready var sfx_press: AudioStreamPlayer = $"Sfx Press"
+
 @onready var button_downs := [
 	$ButtonDown1,
 	$ButtonDown2,
@@ -103,6 +106,7 @@ func kill():
 func respond_to_click(idx : int):
 	if amber.just_shot() and time_elapsed < 8:
 		button_downs[idx - 1].visible = true
+		sfx_press.play()
 		if button_symbols[idx - 1] == display:
 			set_to_leave = true
 		else:

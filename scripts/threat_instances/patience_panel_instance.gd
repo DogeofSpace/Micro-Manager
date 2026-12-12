@@ -11,6 +11,7 @@ extends Node2D
 @onready var sfx_beep: AudioStreamPlayer = $"Sfx Beep"
 @onready var sfx_start: AudioStreamPlayer = $"Sfx Start"
 @onready var sfx_now: AudioStreamPlayer = $"Sfx Now"
+@onready var sfx_press: AudioStreamPlayer = $"Sfx Press"
 
 var removal_delay := 0.0
 var time_elapsed := 0.0
@@ -58,6 +59,7 @@ func _process(delta: float) -> void:
 func _on_area_2d_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
 	if amber.just_shot():
 		button_pressed.visible = true
+		sfx_press.play()
 		if animated_sprite.frame == 3:
 			set_to_leave = true
 			sfx_now.stop()

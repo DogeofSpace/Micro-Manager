@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://bb83tbj6nn4yv" path="res://assets/audio/Pat Beep.wav" id="3_742i0"]
 [ext_resource type="AudioStream" uid="uid://y38sjthiwtd7" path="res://assets/audio/Pat Start.wav" id="4_1x2hh"]
 [ext_resource type="AudioStream" uid="uid://c4x3m44jpaevl" path="res://assets/audio/Pat Now.wav" id="5_mroy1"]
+[ext_resource type="AudioStream" uid="uid://b17cl724qitw8" path="res://assets/audio/Button Press.wav" id="6_ltejn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yc1ti"]
 atlas = ExtResource("1_yc1ti")
@@ -105,5 +106,9 @@ volume_db = -10.0
 [node name="Sfx Now" type="AudioStreamPlayer" parent="." unique_id=1166368177]
 stream = ExtResource("5_mroy1")
 volume_db = -10.0
+
+[node name="Sfx Press" type="AudioStreamPlayer" parent="." unique_id=948724214]
+stream = ExtResource("6_ltejn")
+volume_db = 10.0
 
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
