@@ -6,7 +6,10 @@ extends Node2D
 @onready var face: AnimatedSprite2D = $Visuals/Face
 @onready var port_sprite: TextureRect = $"../AMBERPort/PortSprite"
 @onready var amber_spark: AnimatedSprite2D = $AmberSpark
+
 @onready var sfx_shoot: AudioStreamPlayer = $"Sfx Shoot"
+@onready var sfx_connect: AudioStreamPlayer = $"Sfx Connect"
+@onready var sfx_activate: AudioStreamPlayer = $"Sfx Activate"
 
 var attached := false
 var target_pos := Vector2()
@@ -79,10 +82,12 @@ func _process(delta: float) -> void:
 	
 	if hover and Input.is_action_just_pressed("Interact") and not attached and enabled:
 		attached = true
+		sfx_activate.play()
 		if energy < 7:
 			time_since_awake = 0.0
 	elif attached and port_hover and Input.is_action_just_pressed("Interact") and enabled:
 		attached = false
+		sfx_connect.play()
 		time_to_charge = 1.0
 	
 	position += (target_pos - position) / 8

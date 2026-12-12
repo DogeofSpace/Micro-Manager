@@ -76,7 +76,8 @@ func _process(_delta: float) -> void:
 func _on_restart_button_button_down() -> void:
 	sfx_menu_button.play()
 	amber.enable()
-	game.current_level = 1
+	if game.current_level:
+		game.current_level = 1
 	death_ui.visible = false
 	overlay = false
 	player.y_frozen = false

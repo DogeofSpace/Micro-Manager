@@ -13,6 +13,8 @@
 [ext_resource type="AudioStream" uid="uid://dnfmrjlhkuyjy" path="res://assets/audio/Infinite Microtasks.mp3" id="8_0tnpc"]
 [ext_resource type="Texture2D" uid="uid://b5abx421rbj1j" path="res://assets/CyberScape.png" id="8_gee14"]
 [ext_resource type="AudioStream" uid="uid://xvxcxuf83u2v" path="res://assets/audio/click.wav" id="10_dinhu"]
+[ext_resource type="AudioStream" uid="uid://jqaj8bffbg42" path="res://assets/audio/Socket Connect.wav" id="10_ssvqc"]
+[ext_resource type="AudioStream" uid="uid://mxec2iauwxmr" path="res://assets/audio/Amber Activate.wav" id="11_264po"]
 [ext_resource type="AudioStream" uid="uid://ciq1u8smf245m" path="res://assets/audio/Warning.mp3" id="11_kvuet"]
 [ext_resource type="AudioStream" uid="uid://cus77yl4uiy42" path="res://assets/audio/Timer Stop.wav" id="12_trtic"]
 [ext_resource type="AudioStream" uid="uid://cmce53e37qlqb" path="res://assets/audio/Wind.wav" id="13_ir15t"]
@@ -796,6 +798,15 @@ frame_progress = 0.77999336
 [node name="Sfx Shoot" type="AudioStreamPlayer" parent="UICanvas/UI/AMBER" unique_id=953936325]
 stream = ExtResource("7_vtaks")
 volume_db = -10.0
+
+[node name="Sfx Connect" type="AudioStreamPlayer" parent="UICanvas/UI/AMBER" unique_id=1893898810]
+stream = ExtResource("10_ssvqc")
+volume_db = -10.0
+pitch_scale = 1.5
+
+[node name="Sfx Activate" type="AudioStreamPlayer" parent="UICanvas/UI/AMBER" unique_id=880041336]
+stream = ExtResource("11_264po")
+volume_db = -15.0
 
 [node name="Main Menu" parent="UICanvas/UI" unique_id=409456520 instance=ExtResource("6_p57ef")]
 layout_mode = 1
