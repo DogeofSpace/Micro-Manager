@@ -184,4 +184,4 @@ volume_db = -5.0
 
 [node name="Sfx Dive" type="AudioStreamPlayer" parent="." unique_id=404331486]
 stream = ExtResource("8_smehm")
-volume_db = -17.45
+volume_db = -20.0

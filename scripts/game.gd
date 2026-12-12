@@ -3,6 +3,7 @@ extends Node2D
 @onready var level: Node2D = $Level
 @onready var player: CharacterBody2D = $Player
 @onready var background: TextureRect = $Background/Background
+@onready var ui: Control = $UICanvas/UI
 
 var current_level := 0
 var levels := [
@@ -60,12 +61,15 @@ func start_game(tut : bool):
 	player.control = true
 	player.y_frozen = false
 	player.cam_frozen = false
+	player.state = "Slide Kick"
+	ui.sfx_wind.play()
 
 func deload_level():
 	level.remove_child(level.get_child(0))
 
 func reset():
 	current_level = 0
+	current_threats = []
 	player.visible = true
 	player.camera.position.y = -300
 	player.cam_frozen = true

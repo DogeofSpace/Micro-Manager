@@ -207,9 +207,11 @@ shape = SubResource("RectangleShape2D_hrtkc")
 
 [node name="Sfx Ding" type="AudioStreamPlayer" parent="." unique_id=1156071035]
 stream = ExtResource("3_u83eo")
+volume_db = -10.0
 
 [node name="Sfx Tick" type="AudioStreamPlayer" parent="." unique_id=1359521719]
 stream = ExtResource("4_r1s2u")
+volume_db = -10.0
 
 [node name="Sfx Toll" type="AudioStreamPlayer" parent="." unique_id=1787964260]
 stream = ExtResource("5_mqeyk")
@@ -222,3 +224,4 @@ volume_db = 10.0
 [connection signal="input_event" from="ButtonArea2" to="." method="_on_button_area_2_input_event"]
 [connection signal="input_event" from="ButtonArea3" to="." method="_on_button_area_3_input_event"]
 [connection signal="input_event" from="ButtonArea4" to="." method="_on_button_area_4_input_event"]
+[connection signal="finished" from="Sfx Toll" to="." method="_on_sfx_toll_finished"]

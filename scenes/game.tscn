@@ -30,7 +30,7 @@ frequency = 0.2181
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_s7oqe"]
 noise = SubResource("FastNoiseLite_7fydh")
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s7oqe"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7fydh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnu2h"]
 bg_color = Color(0.1254902, 0.1254902, 0.1254902, 0)
@@ -91,6 +91,22 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_ca42v"]
+resource_name = "Quick Fade"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeToBlack:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_lbhrr"]
@@ -215,6 +231,18 @@ tracks/9/keys = {
 "update": 0,
 "values": [Color(0.8745098, 0.8745098, 0.8745098, 0.5019608)]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("FadeToBlack:color")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_iywne"]
 resource_name = "Win"
@@ -295,6 +323,7 @@ tracks/5/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_iywne"]
 _data = {
 &"Death": SubResource("Animation_lnu2h"),
+&"Quick Fade": SubResource("Animation_ca42v"),
 &"RESET": SubResource("Animation_lbhrr"),
 &"Win": SubResource("Animation_iywne")
 }
@@ -587,11 +616,12 @@ mouse_filter = 2
 theme_override_constants/margin_left = 300
 theme_override_constants/margin_top = 150
 theme_override_constants/margin_right = 300
-theme_override_constants/margin_bottom = 150
+theme_override_constants/margin_bottom = 100
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UICanvas/UI/DeathUI" unique_id=503652186]
 layout_mode = 2
 mouse_filter = 2
+theme_override_constants/separation = 20
 
 [node name="DeathMessage" type="Label" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=1150956018]
 layout_mode = 2
@@ -604,22 +634,34 @@ text = "YOU ARE DEAD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=1418288001]
+[node name="HSeparator" type="HSeparator" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=1214146796]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-size_flags_vertical = 3
-size_flags_stretch_ratio = 0.16
-mouse_filter = 2
-theme_override_styles/separator = SubResource("StyleBoxEmpty_s7oqe")
+theme_override_styles/separator = SubResource("StyleBoxEmpty_7fydh")
 
 [node name="RestartButton" type="Button" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=585583747]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
 theme_override_fonts/font = ExtResource("5_ca42v")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_lnu2h")
-text = "RESTART?"
+text = "RESTART"
+
+[node name="ExitButton" type="Button" parent="UICanvas/UI/DeathUI/VBoxContainer" unique_id=1496225914]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+theme_override_fonts/font = ExtResource("5_ca42v")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_lnu2h")
+text = "EXIT TO MENU"
 
 [node name="WinUI" type="MarginContainer" parent="UICanvas/UI" unique_id=197074830]
 visible = false
@@ -695,6 +737,17 @@ texture = ExtResource("5_kvpfn")
 [node name="Glitch Message Timer" type="Timer" parent="UICanvas/UI/CenterContainer/Glitch Message" unique_id=1852757223]
 wait_time = 2.5
 
+[node name="FadeToBlack" type="ColorRect" parent="UICanvas/UI" unique_id=92202814]
+z_index = 15
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
 [node name="UIFade" type="AnimationPlayer" parent="UICanvas/UI" unique_id=1164162352]
 libraries/ = SubResource("AnimationLibrary_iywne")
 
@@ -741,6 +794,7 @@ frame_progress = 0.77999336
 
 [node name="Sfx Shoot" type="AudioStreamPlayer" parent="UICanvas/UI/AMBER" unique_id=953936325]
 stream = ExtResource("7_vtaks")
+volume_db = -10.0
 
 [node name="Main Menu" parent="UICanvas/UI" unique_id=409456520 instance=ExtResource("6_p57ef")]
 layout_mode = 1
@@ -779,7 +833,9 @@ volume_db = -10.0
 [connection signal="mouse_entered" from="UICanvas/UI/AMBERPort/PortArea" to="UICanvas/UI/AMBER" method="_on_port_area_mouse_entered"]
 [connection signal="mouse_exited" from="UICanvas/UI/AMBERPort/PortArea" to="UICanvas/UI/AMBER" method="_on_port_area_mouse_exited"]
 [connection signal="button_down" from="UICanvas/UI/DeathUI/VBoxContainer/RestartButton" to="UICanvas/UI" method="_on_restart_button_button_down"]
+[connection signal="button_down" from="UICanvas/UI/DeathUI/VBoxContainer/ExitButton" to="UICanvas/UI" method="_on_exit_button_button_down"]
 [connection signal="button_down" from="UICanvas/UI/WinUI/VBoxContainer/ContinueButton" to="UICanvas/UI" method="_on_continue_button_button_down"]
 [connection signal="timeout" from="UICanvas/UI/CenterContainer/Glitch Message/Glitch Message Timer" to="UICanvas/UI" method="_on_glitch_message_timer_timeout"]
+[connection signal="animation_finished" from="UICanvas/UI/UIFade" to="UICanvas/UI" method="_on_ui_fade_animation_finished"]
 [connection signal="mouse_entered" from="UICanvas/UI/AMBER/Area" to="UICanvas/UI/AMBER" method="_on_area_mouse_entered"]
 [connection signal="mouse_exited" from="UICanvas/UI/AMBER/Area" to="UICanvas/UI/AMBER" method="_on_area_mouse_exited"]

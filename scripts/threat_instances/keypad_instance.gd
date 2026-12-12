@@ -62,7 +62,8 @@ func _process(delta: float) -> void:
 		scale += (scale - Vector2.ONE * 1.01) /20
 		rotation_degrees += (rotation_degrees + 5)/20
 		if scale.x <= 0:
-			self.queue_free()
+			visible = false
+			scale = Vector2()
 	else:
 		removal_delay -= delta
 		removal_delay = max(removal_delay, 0)
@@ -111,3 +112,7 @@ func respond_to_click(idx : int):
 			set_to_leave = true
 		else:
 			time_elapsed = 8
+
+
+func _on_sfx_toll_finished() -> void:
+	self.queue_free()

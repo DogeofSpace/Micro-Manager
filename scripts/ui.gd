@@ -20,6 +20,7 @@ extends Control
 @onready var sfx_warning: AudioStreamPlayer = $"Sfx Warning"
 @onready var sfx_safe: AudioStreamPlayer = $"Sfx Safe"
 @onready var sfx_wind: AudioStreamPlayer = $"Sfx Wind"
+@onready var fade_to_black: ColorRect = $FadeToBlack
 
 var menus := {
 	"Main Menu" : preload("res://scenes/main_menu.tscn"),
@@ -168,3 +169,17 @@ func _on_glitch_message_timer_timeout() -> void:
 
 func set_noise_fade(value : float):
 	target_noise_alp = value
+
+
+func _on_exit_button_button_down() -> void:
+	ui_fade.play("Quick Fade")
+
+func _on_ui_fade_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "Quick Fade" and death_ui.visible:
+		death_ui.visible = false
+		ui_fade.play_backwards("Quick Fade")
+		overlay = false
+		open_menu("Main Menu")
+		game.deload_level()
+		game.reset()
+		available_threats = range(1, 7)
