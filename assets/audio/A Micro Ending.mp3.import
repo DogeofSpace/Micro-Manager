@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bfm3c3omdnoml"
+path="res://.godot/imported/A Micro Ending.mp3-85a5b5771fdd200e57621be4dcf5ff13.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/A Micro Ending.mp3"
+dest_files=["res://.godot/imported/A Micro Ending.mp3-85a5b5771fdd200e57621be4dcf5ff13.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
