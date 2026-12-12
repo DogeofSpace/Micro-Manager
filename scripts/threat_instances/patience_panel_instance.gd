@@ -8,12 +8,18 @@ extends Node2D
 @onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
 @onready var ui: Control = $/root/Game/UICanvas/UI
 
+@onready var sfx_beep: AudioStreamPlayer = $"Sfx Beep"
+@onready var sfx_start: AudioStreamPlayer = $"Sfx Start"
+@onready var sfx_now: AudioStreamPlayer = $"Sfx Now"
+
 var removal_delay := 0.0
 var time_elapsed := 0.0
 var activated := false
 var set_to_leave := false
+var beeps := 0
 
 func _ready() -> void:
+	sfx_start.play()
 	position = Vector2(screen_size.x/2, -100)
 	animated_sprite.play("Ready")
 
@@ -22,6 +28,7 @@ func _process(delta: float) -> void:
 	
 	if not threats.get_meta("Enabled"):
 		set_to_leave = true
+		sfx_now.stop()
 	
 	if not set_to_leave:
 		position.y += (60 - position.y)/20
@@ -39,6 +46,13 @@ func _process(delta: float) -> void:
 		animated_sprite.play("Countdown")
 		activated = true
 	
+	if beeps <= animated_sprite.frame and activated and not set_to_leave:
+		if animated_sprite.frame == 3:
+			sfx_now.play()
+		else:
+			sfx_beep.play()
+		beeps += 1
+	
 	
 
 func _on_area_2d_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
@@ -46,10 +60,13 @@ func _on_area_2d_input_event(_viewport: Node, _event: InputEvent, _shape_idx: in
 		button_pressed.visible = true
 		if animated_sprite.frame == 3:
 			set_to_leave = true
+			sfx_now.stop()
 		else:
 			kill()
 
 func kill():
+	sfx_beep.pitch_scale = 0.5
+	sfx_beep.play()
 	player.death()
 	player.visible = false
 	threats.set_meta("Enabled", 0)

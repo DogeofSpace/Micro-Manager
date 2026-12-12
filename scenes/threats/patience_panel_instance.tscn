@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://biibvguwbb0r8" path="res://scripts/threat_instances/patience_panel_instance.gd" id="1_4y8kh"]
 [ext_resource type="Texture2D" uid="uid://h2xq21nkx466" path="res://assets/Patience.png" id="1_yc1ti"]
+[ext_resource type="AudioStream" uid="uid://bb83tbj6nn4yv" path="res://assets/audio/Pat Beep.wav" id="3_742i0"]
+[ext_resource type="AudioStream" uid="uid://y38sjthiwtd7" path="res://assets/audio/Pat Start.wav" id="4_1x2hh"]
+[ext_resource type="AudioStream" uid="uid://c4x3m44jpaevl" path="res://assets/audio/Pat Now.wav" id="5_mroy1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yc1ti"]
 atlas = ExtResource("1_yc1ti")
@@ -90,5 +93,17 @@ texture = SubResource("AtlasTexture_s7oqe")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=240412388]
 position = Vector2(1.5, 72.5)
 shape = SubResource("RectangleShape2D_s7oqe")
+
+[node name="Sfx Beep" type="AudioStreamPlayer" parent="." unique_id=934671498]
+stream = ExtResource("3_742i0")
+volume_db = -10.0
+
+[node name="Sfx Start" type="AudioStreamPlayer" parent="." unique_id=78985165]
+stream = ExtResource("4_1x2hh")
+volume_db = -10.0
+
+[node name="Sfx Now" type="AudioStreamPlayer" parent="." unique_id=1166368177]
+stream = ExtResource("5_mroy1")
+volume_db = -10.0
 
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
