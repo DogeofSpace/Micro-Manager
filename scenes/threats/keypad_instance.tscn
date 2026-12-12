@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b8dbn3ce6mds8" path="res://scripts/threat_instances/keypad_instance.gd" id="1_cx1s5"]
 [ext_resource type="Texture2D" uid="uid://d26lwvl2e2kq0" path="res://assets/Keypad.png" id="1_k7vks"]
+[ext_resource type="AudioStream" uid="uid://crhu3p2hvsiyr" path="res://assets/audio/Ding.mp3" id="3_u83eo"]
+[ext_resource type="AudioStream" uid="uid://isx8om1cpgp3" path="res://assets/audio/Tick.wav" id="4_r1s2u"]
+[ext_resource type="AudioStream" uid="uid://d1fwmxnqkd25b" path="res://assets/audio/Church Bell.mp3" id="5_mqeyk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cx1s5"]
 atlas = ExtResource("1_k7vks")
@@ -200,6 +203,15 @@ shape = SubResource("RectangleShape2D_1pv08")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ButtonArea4" unique_id=1325087974]
 position = Vector2(34.5, 46.5)
 shape = SubResource("RectangleShape2D_hrtkc")
+
+[node name="Sfx Ding" type="AudioStreamPlayer" parent="." unique_id=1156071035]
+stream = ExtResource("3_u83eo")
+
+[node name="Sfx Tick" type="AudioStreamPlayer" parent="." unique_id=1359521719]
+stream = ExtResource("4_r1s2u")
+
+[node name="Sfx Toll" type="AudioStreamPlayer" parent="." unique_id=1787964260]
+stream = ExtResource("5_mqeyk")
 
 [connection signal="input_event" from="ButtonArea1" to="." method="_on_button_area_1_input_event"]
 [connection signal="input_event" from="ButtonArea2" to="." method="_on_button_area_2_input_event"]

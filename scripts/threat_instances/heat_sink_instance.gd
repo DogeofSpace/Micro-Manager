@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var base: Sprite2D = $Base
 @onready var screen_size = get_viewport().get_visible_rect().size
 @onready var player: CharacterBody2D = $/root/Game/Player
 @onready var threats: Node2D = $/root/Game/Level.get_child(0).find_child("Threats")
@@ -11,10 +12,12 @@ extends Node2D
 
 @onready var sfx_lever: AudioStreamPlayer = $"Sfx Lever"
 @onready var sfx_steam: AudioStreamPlayer = $"Sfx Steam"
+@onready var sfx_steam_strong: AudioStreamPlayer = $"Sfx Steam Strong"
 
 var time_since_pull := 0.0
 var set_to_leave := false
 var removal_delay := 0.0
+var gone := false
 
 func _ready() -> void:
 	scale = Vector2()
@@ -40,7 +43,10 @@ func _process(delta: float) -> void:
 		scale += (scale - Vector2.ONE * 1.01) /20
 		arrow_pivot.rotation_degrees += 10
 		if scale.x <= 0:
-			self.queue_free()
+			base.visible = false
+			arrow_pivot.visible = false
+			lever.visible = false
+			gone = true
 	else:
 		removal_delay -= delta
 		removal_delay = max(removal_delay, 0)
@@ -54,6 +60,10 @@ func _process(delta: float) -> void:
 
 
 func kill():
+	smoke_particles.explosiveness = 0.25
+	smoke_particles.amount *= 5
+	smoke_particles.emitting = true
+	sfx_steam_strong.play()
 	player.death()
 	player.visible = false
 	threats.set_meta("Enabled", 0)
@@ -62,8 +72,12 @@ func kill():
 
 
 func _on_lever_area_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
-	if amber.just_shot():
+	if amber.just_shot() and not gone:
 		time_since_pull = 0.0
 		smoke_particles.emitting = true
 		sfx_lever.play()
 		sfx_steam.play()
+
+func _on_sfx_steam_strong_finished() -> void:
+	if gone:
+		self.queue_free()

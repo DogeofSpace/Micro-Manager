@@ -215,18 +215,6 @@ tracks/9/keys = {
 "update": 0,
 "values": [Color(0.8745098, 0.8745098, 0.8745098, 0.5019608)]
 }
-tracks/10/type = "value"
-tracks/10/imported = false
-tracks/10/enabled = true
-tracks/10/path = NodePath("Main Menu:visible")
-tracks/10/interp = 1
-tracks/10/loop_wrap = true
-tracks/10/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
 
 [sub_resource type="Animation" id="Animation_iywne"]
 resource_name = "Win"

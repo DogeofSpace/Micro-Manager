@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b8afu6uy5cga0" path="res://scripts/threat_instances/warning_popup.gd" id="1_knbvn"]
 [ext_resource type="Texture2D" uid="uid://b50rhkgx4krec" path="res://assets/Warning.png" id="2_8r1h1"]
+[ext_resource type="AudioStream" uid="uid://xvxcxuf83u2v" path="res://assets/audio/click.wav" id="3_vybh6"]
+[ext_resource type="AudioStream" uid="uid://lb5o3vi1chjw" path="res://assets/audio/Alarm.wav" id="4_y1s4d"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cxq3j"]
 atlas = ExtResource("2_8r1h1")
@@ -64,5 +66,13 @@ animation = &"Sad"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PopupArea" unique_id=109340055]
 shape = SubResource("RectangleShape2D_s7oqe")
+
+[node name="Sfx Bounce" type="AudioStreamPlayer" parent="." unique_id=423473159]
+stream = ExtResource("3_vybh6")
+volume_db = -10.0
+pitch_scale = 0.5
+
+[node name="Sfx Warning" type="AudioStreamPlayer" parent="." unique_id=2127921640]
+stream = ExtResource("4_y1s4d")
 
 [connection signal="input_event" from="PopupArea" to="." method="_on_popup_area_input_event"]

@@ -6,6 +6,9 @@ extends Node2D
 @onready var amber: Node2D = $/root/Game/UICanvas/UI/AMBER
 @onready var ui: Control = $/root/Game/UICanvas/UI
 @onready var base: AnimatedSprite2D = $Base
+@onready var sfx_ding: AudioStreamPlayer = $"Sfx Ding"
+@onready var sfx_tick: AudioStreamPlayer = $"Sfx Tick"
+@onready var sfx_toll: AudioStreamPlayer = $"Sfx Toll"
 @onready var button_downs := [
 	$ButtonDown1,
 	$ButtonDown2,
@@ -29,6 +32,7 @@ var tick_parity := -1
 var button_symbols := []
 
 func _ready() -> void:
+	sfx_ding.play()
 	rotation_degrees = 90
 	scale = Vector2()
 	display = randi_range(0, 3)
@@ -65,10 +69,13 @@ func _process(delta: float) -> void:
 	
 	if time_elapsed > 8:
 		kill()
+		sfx_toll.play()
 	elif time_elapsed > 1.5:
 		time_to_next_tick -= delta
 		if time_to_next_tick <= 0:
-			time_to_next_tick = 0.5 / ((time_elapsed - 1.5)/4 + 1)
+			time_to_next_tick = 0.5 / ((time_elapsed - 1.5)/6 + 1)
+			sfx_tick.pitch_scale = 0.9 - (0.1 * int(tick_parity))
+			sfx_tick.play()
 			rotation_degrees = 5 * tick_parity
 			tick_parity *= -1
 

@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://e5pd57t5d7ov" path="res://assets/audio/Lever Pull.wav" id="3_4fjcq"]
 [ext_resource type="Texture2D" uid="uid://cxyqedk7olgh4" path="res://assets/Smoke.png" id="3_qyvvw"]
 [ext_resource type="AudioStream" uid="uid://uul15snn28md" path="res://assets/audio/Steam.mp3" id="4_ddaub"]
+[ext_resource type="AudioStream" uid="uid://dacujbpdhuitu" path="res://assets/audio/Steam Strong.wav" id="5_1ou2d"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7fydh"]
 atlas = ExtResource("1_6g14u")
@@ -45,7 +46,7 @@ animations = [{
 size = Vector2(174, 126)
 
 [sub_resource type="Curve" id="Curve_troyc"]
-_data = [Vector2(0, 1), 0.0, -1.8373859, 0, 0, Vector2(1, 0), -1.0033486, 0.0, 0, 0]
+_data = [Vector2(0, 0.5535715), 0.0, -0.49821445, 0, 0, Vector2(1, 0), -0.6038963, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_7fydh"]
@@ -101,6 +102,9 @@ stream = ExtResource("3_4fjcq")
 [node name="Sfx Steam" type="AudioStreamPlayer" parent="." unique_id=1255786974]
 stream = ExtResource("4_ddaub")
 
+[node name="Sfx Steam Strong" type="AudioStreamPlayer" parent="." unique_id=47912411]
+stream = ExtResource("5_1ou2d")
+
 [node name="Smoke Particles" type="GPUParticles2D" parent="." unique_id=37800713]
 z_index = -5
 emitting = false
@@ -111,3 +115,5 @@ explosiveness = 0.5
 process_material = SubResource("ParticleProcessMaterial_s7oqe")
 
 [connection signal="input_event" from="LeverArea" to="." method="_on_lever_area_input_event"]
+[connection signal="finished" from="Sfx Steam Strong" to="." method="_on_sfx_steam_strong_finished"]
+[connection signal="finished" from="Smoke Particles" to="." method="_on_smoke_particles_finished"]
