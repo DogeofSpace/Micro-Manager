@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://ciq1u8smf245m" path="res://assets/audio/Warning.mp3" id="11_kvuet"]
 [ext_resource type="AudioStream" uid="uid://cus77yl4uiy42" path="res://assets/audio/Timer Stop.wav" id="12_trtic"]
 [ext_resource type="AudioStream" uid="uid://cmce53e37qlqb" path="res://assets/audio/Wind.wav" id="13_ir15t"]
+[ext_resource type="AudioStream" uid="uid://cxdo4ugt07owq" path="res://assets/audio/Micro Title Screen.mp3" id="17_rysoc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s7oqe"]
 atlas = ExtResource("4_lbhrr")
@@ -829,6 +830,11 @@ texture = ExtResource("8_gee14")
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1299007588]
 stream = ExtResource("8_0tnpc")
 volume_db = -10.0
+
+[node name="Menu Music" type="AudioStreamPlayer" parent="." unique_id=449630480]
+stream = ExtResource("17_rysoc")
+volume_db = -10.0
+autoplay = true
 
 [connection signal="mouse_entered" from="UICanvas/UI/AMBERPort/PortArea" to="UICanvas/UI/AMBER" method="_on_port_area_mouse_entered"]
 [connection signal="mouse_exited" from="UICanvas/UI/AMBERPort/PortArea" to="UICanvas/UI/AMBER" method="_on_port_area_mouse_exited"]

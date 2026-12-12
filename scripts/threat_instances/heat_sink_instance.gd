@@ -18,9 +18,8 @@ var time_since_pull := 0.0
 var set_to_leave := false
 var removal_delay := 0.0
 var gone := false
+var sprite_scale := 0.0
 
-func _ready() -> void:
-	scale = Vector2()
 
 func _process(delta: float) -> void:
 	if position != screen_size:
@@ -37,12 +36,14 @@ func _process(delta: float) -> void:
 	
 	
 	if not set_to_leave:
-		scale += (Vector2.ONE - scale) /20
+		sprite_scale += (1 - sprite_scale) /20
+		base.scale = Vector2.ONE * sprite_scale
+		arrow_pivot.scale = Vector2.ONE * sprite_scale
 		arrow_pivot.rotation_degrees +=  (time_since_pull * 4.5 - arrow_pivot.rotation_degrees)/8
 	elif removal_delay == 0.0:
-		scale += (scale - Vector2.ONE * 1.01) /20
+		sprite_scale += (sprite_scale - 1.01) /20
 		arrow_pivot.rotation_degrees += 10
-		if scale.x <= 0:
+		if sprite_scale <= 0:
 			base.visible = false
 			arrow_pivot.visible = false
 			lever.visible = false

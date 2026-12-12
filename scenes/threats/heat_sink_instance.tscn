@@ -46,7 +46,7 @@ animations = [{
 size = Vector2(174, 126)
 
 [sub_resource type="Curve" id="Curve_troyc"]
-_data = [Vector2(0, 0.5535715), 0.0, -0.49821445, 0, 0, Vector2(1, 0), -0.6038963, 0.0, 0, 0]
+_data = [Vector2(0, 0.5535715), 0.0, -0.49821445, 0, 0, Vector2(1, 0.008928657), -0.6038963, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_7fydh"]
@@ -57,7 +57,7 @@ particle_flag_disable_z = true
 angle_min = -179.99998
 angle_max = 180.00002
 direction = Vector3(-1, -1, 0)
-spread = 40.0
+spread = 30.0
 initial_velocity_min = 500.0
 initial_velocity_max = 700.0
 angular_velocity_min = -100.000015

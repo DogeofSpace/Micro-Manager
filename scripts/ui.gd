@@ -15,6 +15,7 @@ extends Control
 @onready var glitch_message: Sprite2D = $"CenterContainer/Glitch Message/Glitch Message"
 @onready var glitch_message_timer: Timer = $"CenterContainer/Glitch Message/Glitch Message Timer"
 @onready var noise_overlay: TextureRect = $NoiseOverlay
+@onready var menu_music: AudioStreamPlayer = $"../../Menu Music"
 
 @onready var sfx_menu_button: AudioStreamPlayer = $"Sfx Menu Button"
 @onready var sfx_warning: AudioStreamPlayer = $"Sfx Warning"
@@ -154,6 +155,8 @@ func flash():
 
 func open_menu(menu_name : String):
 	add_child(menus.get(menu_name).instantiate())
+	if not menu_music.playing:
+		menu_music.play()
 
 func credits():
 	add_child(preload("res://scenes/credits.tscn").instantiate())
