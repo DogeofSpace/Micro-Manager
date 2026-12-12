@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://1jo7eyjmptkf" path="res://scenes/player.tscn" id="2_yqjtg"]
 [ext_resource type="Script" uid="uid://ebia3yvsddsf" path="res://scripts/ui.gd" id="3_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://cxt0gi46yjyb" path="res://assets/AMBER.png" id="4_lbhrr"]
+[ext_resource type="FontFile" uid="uid://dwtb7pfxgrkmv" path="res://assets/vcr_osd_mono/VCR_OSD_MONO_1.001.ttf" id="5_ca42v"]
 [ext_resource type="Script" uid="uid://c586pg61j48et" path="res://scripts/amber.gd" id="5_iywne"]
 [ext_resource type="Texture2D" uid="uid://g7bafddvxh7s" path="res://assets/Glitch Message.png" id="5_kvpfn"]
 [ext_resource type="Texture2D" uid="uid://8hj4k8ygj482" path="res://assets/Amber Spark.png" id="6_0tnpc"]
@@ -608,6 +609,7 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.58
 theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_fonts/font = ExtResource("5_ca42v")
 theme_override_font_sizes/font_size = 80
 text = "YOU ARE DEAD"
 horizontal_alignment = 1
@@ -625,6 +627,7 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
+theme_override_fonts/font = ExtResource("5_ca42v")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_lnu2h")
 text = "RESTART?"
@@ -653,6 +656,7 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.0
 theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_fonts/font = ExtResource("5_ca42v")
 theme_override_font_sizes/font_size = 65
 text = "PICK YOUR POISON"
 horizontal_alignment = 1
@@ -674,6 +678,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
 theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0)
 theme_override_colors/font_disabled_color = Color(0.8745098, 0.8745098, 0.8745098, 0.5019608)
+theme_override_fonts/font = ExtResource("5_ca42v")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_lbhrr")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_iywne")

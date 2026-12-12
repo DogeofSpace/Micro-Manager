@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bqseja4yvab2" path="res://scripts/threat_select.gd" id="1_7dd75"]
 [ext_resource type="Texture2D" uid="uid://barq67eed08is" path="res://icon.svg" id="1_jslyf"]
+[ext_resource type="FontFile" uid="uid://dwtb7pfxgrkmv" path="res://assets/vcr_osd_mono/VCR_OSD_MONO_1.001.ttf" id="3_akvxc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnu2h"]
 bg_color = Color(0.19215687, 0.19215687, 0.19215687, 1)
@@ -66,15 +67,19 @@ theme_override_constants/margin_bottom = 15
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Tooltip/MarginContainer" unique_id=1572189461]
 layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Name" type="Label" parent="Tooltip/MarginContainer/VBoxContainer" unique_id=1778693415]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("3_akvxc")
+theme_override_font_sizes/font_size = 25
 text = "Test Title"
 
 [node name="Description" type="RichTextLabel" parent="Tooltip/MarginContainer/VBoxContainer" unique_id=536187187]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("3_akvxc")
+theme_override_font_sizes/normal_font_size = 20
 text = "Test text test text asdfasdfasdfasdfasdfsdfasdfassadfsadf"
 
 [connection signal="button_down" from="." to="." method="_on_button_down"]

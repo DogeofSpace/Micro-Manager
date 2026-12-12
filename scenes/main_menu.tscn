@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dfg1l4hbboiqs" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Texture2D" uid="uid://bv0n4oxhxlhws" path="res://assets/Micro Manager Title.png" id="2_ekxnf"]
 [ext_resource type="AudioStream" uid="uid://xvxcxuf83u2v" path="res://assets/audio/click.wav" id="3_bqqt6"]
+[ext_resource type="FontFile" uid="uid://dwtb7pfxgrkmv" path="res://assets/vcr_osd_mono/VCR_OSD_MONO_1.001.ttf" id="3_wu84c"]
 
 [sub_resource type="Animation" id="Animation_l6cm7"]
 resource_name = "Main Menu"
@@ -119,6 +120,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 3
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 400)
+theme_override_fonts/font = ExtResource("3_wu84c")
 theme_override_font_sizes/font_size = 50
 text = "START"
 
@@ -129,6 +131,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 3
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 400)
+theme_override_fonts/font = ExtResource("3_wu84c")
 theme_override_font_sizes/font_size = 50
 text = "EXIT"
 

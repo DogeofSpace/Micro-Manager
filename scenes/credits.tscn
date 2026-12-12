@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://2qruggdg333o"]
 
 [ext_resource type="Script" uid="uid://dfy00iku477ck" path="res://scripts/credits.gd" id="1_0bpdh"]
+[ext_resource type="FontFile" uid="uid://dwtb7pfxgrkmv" path="res://assets/vcr_osd_mono/VCR_OSD_MONO_1.001.ttf" id="2_2ckv8"]
 
 [sub_resource type="Animation" id="Animation_yeqti"]
 resource_name = "Credits"
@@ -72,7 +73,7 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = 0.02368164
+offset_bottom = 0.030517578
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0bpdh")
@@ -91,6 +92,7 @@ theme_override_constants/separation = 100
 
 [node name="Label" type="Label" parent="CreditsContainer" unique_id=1592159112]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2ckv8")
 theme_override_font_sizes/font_size = 80
 text = "YOU ESCAPED"
 horizontal_alignment = 1
@@ -98,12 +100,20 @@ horizontal_alignment = 1
 [node name="RichTextLabel" type="RichTextLabel" parent="CreditsContainer" unique_id=394415887]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("2_2ckv8")
 theme_override_font_sizes/normal_font_size = 25
 text = "Thanks for playing!
 
 This game took so much effort in a short span of time to make.
 
-I guess since these are the credits I will credit https://clipart-library.com/clip-art/bunny-transparent-2.htm for the bunnies in the tutorial and the Freesound Community and Dragon Studio on pixabay for some of the sounds. Everything else is by me though.
+Credits:
+
+Bunny Image: https://clipart-library.com/clip-art/bunny-transparent-2.htm 
+
+Some Sound Effects: Freesound Community + Dragon Studio on Pixabay 
+
+Font: VCR OSD Mono by Riciery Leal
+
 
 Good job on beating this honestly quite hard game and if you also made a game for the jam I wish you luck!"
 fit_content = true
@@ -112,6 +122,7 @@ fit_content = true
 custom_minimum_size = Vector2(400, 80)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_2ckv8")
 theme_override_font_sizes/font_size = 30
 text = "BACK TO MENU"
 

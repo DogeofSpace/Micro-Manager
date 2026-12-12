@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bbioyogccg8dv" path="res://scripts/start_menu.gd" id="1_ouf4f"]
 [ext_resource type="Texture2D" uid="uid://csckpcdxwsaul" path="res://assets/New Game.png" id="2_thu50"]
+[ext_resource type="FontFile" uid="uid://dwtb7pfxgrkmv" path="res://assets/vcr_osd_mono/VCR_OSD_MONO_1.001.ttf" id="3_h61rw"]
 [ext_resource type="AudioStream" uid="uid://xvxcxuf83u2v" path="res://assets/audio/click.wav" id="3_m7x51"]
 
 [sub_resource type="Animation" id="Animation_ekxnf"]
@@ -156,7 +157,6 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 1.42
 
 [node name="Title" type="Sprite2D" parent="MarginContainer/VBoxContainer/Title" unique_id=518691140]
-position = Vector2(223, 9.000004)
 scale = Vector2(0.94874996, 0.94874996)
 texture = ExtResource("2_thu50")
 
@@ -166,6 +166,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 6
 offset_transform_enabled = true
 offset_transform_position = Vector2(-150, 0)
+theme_override_fonts/font = ExtResource("3_h61rw")
 theme_override_font_sizes/font_size = 41
 text = "Would you like to play the tutorial?"
 
@@ -175,6 +176,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("3_h61rw")
 theme_override_font_sizes/font_size = 50
 text = "YUP"
 
@@ -184,6 +186,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("3_h61rw")
 theme_override_font_sizes/font_size = 50
 text = "NAH"
 
@@ -193,6 +196,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
 offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("3_h61rw")
 theme_override_font_sizes/font_size = 50
 text = "BACK"
 
