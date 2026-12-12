@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bbioyogccg8dv" path="res://scripts/start_menu.gd" id="1_ouf4f"]
 [ext_resource type="Texture2D" uid="uid://csckpcdxwsaul" path="res://assets/New Game.png" id="2_thu50"]
+[ext_resource type="AudioStream" uid="uid://xvxcxuf83u2v" path="res://assets/audio/click.wav" id="3_m7x51"]
 
 [sub_resource type="Animation" id="Animation_ekxnf"]
 length = 0.001
@@ -198,6 +199,10 @@ text = "BACK"
 [node name="Start Menu Animation" type="AnimationPlayer" parent="." unique_id=1342918677]
 libraries/ = SubResource("AnimationLibrary_uojun")
 autoplay = &"Start Menu"
+
+[node name="Sfx Menu Button" type="AudioStreamPlayer" parent="." unique_id=274286319]
+stream = ExtResource("3_m7x51")
+volume_db = -3.296
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/TutButton" to="." method="_on_tut_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/NoTutButton" to="." method="_on_no_tut_button_pressed"]

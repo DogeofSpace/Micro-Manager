@@ -30,7 +30,7 @@ func _process(delta: float) -> void:
 	position += (end_pos - position) / 30
 	
 	if not threats.get_meta("Enabled") and not player.dead:
-		self.queue_free()
+		vanish_in_a_puff_of_smoke()
 	
 	if harmless:
 		animated_sprite.play("Chill")
@@ -53,11 +53,14 @@ func _process(delta: float) -> void:
 
 func _on_area_2d_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
 	if amber.just_shot():
-		animated_sprite.queue_free()
-		area_2d.queue_free()
-		smoke_particles.emitting = true
-		gone = true
+		vanish_in_a_puff_of_smoke()
 
 
 func _on_smoke_particles_finished() -> void:
 	self.queue_free()
+
+func vanish_in_a_puff_of_smoke():
+	animated_sprite.queue_free()
+	area_2d.queue_free()
+	smoke_particles.emitting = true
+	gone = true

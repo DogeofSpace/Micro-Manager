@@ -2,10 +2,12 @@ extends Control
 
 @onready var ui: Control = $".."
 @onready var menu_animation: AnimationPlayer = $"Main Menu Animation"
+@onready var sfx_menu_button: AudioStreamPlayer = $"Sfx Menu Button"
 
 var will_delete := false
 
 func _on_start_button_pressed() -> void:
+	sfx_menu_button.play()
 	close_this_menu()
 	ui.open_menu("Start Menu")
 

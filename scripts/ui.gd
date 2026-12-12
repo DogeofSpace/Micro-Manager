@@ -14,6 +14,12 @@ extends Control
 @onready var player: CharacterBody2D = $"../../Player"
 @onready var glitch_message: Sprite2D = $"CenterContainer/Glitch Message/Glitch Message"
 @onready var glitch_message_timer: Timer = $"CenterContainer/Glitch Message/Glitch Message Timer"
+@onready var noise_overlay: TextureRect = $NoiseOverlay
+
+@onready var sfx_menu_button: AudioStreamPlayer = $"Sfx Menu Button"
+@onready var sfx_warning: AudioStreamPlayer = $"Sfx Warning"
+@onready var sfx_safe: AudioStreamPlayer = $"Sfx Safe"
+@onready var sfx_wind: AudioStreamPlayer = $"Sfx Wind"
 
 var menus := {
 	"Main Menu" : preload("res://scenes/main_menu.tscn"),
@@ -26,12 +32,15 @@ var overlay = false
 var available_threats := range(1, 7)
 var selected_threat := -1
 var glitch_message_show := false
+var target_noise_alp := 0.0
 
 func _ready() -> void:
+	noise_overlay.modulate.a = 0
 	death_ui.visible = false
 
 func _process(_delta: float) -> void:
-	
+	noise_overlay.texture.noise.seed += 1
+	noise_overlay.modulate.a += (target_noise_alp / 3 - noise_overlay.modulate.a)/50
 	overlay_alp += (int(overlay)/3.0 - overlay_alp)/50
 	dark_overlay.color.a = overlay_alp
 	light_overlay.color.a *= 0.99
@@ -55,10 +64,16 @@ func _process(_delta: float) -> void:
 		if glitch_message.scale.x <= 0:
 			glitch_message.scale = Vector2()
 			glitch_message.visible = false
+	
+	if player.is_on_floor() and sfx_wind.playing:
+		sfx_wind.stop()
+		player.sfx_slide_kick.play()
 
 
 
 func _on_restart_button_button_down() -> void:
+	sfx_menu_button.play()
+	amber.enable()
 	game.current_level = 1
 	death_ui.visible = false
 	overlay = false
@@ -67,6 +82,7 @@ func _on_restart_button_button_down() -> void:
 	player.control = true
 	player.state = "Slide Kick"
 	game.current_threats = [0]
+	available_threats = range(1, 7)
 	game.load_level()
 	player.velocity.y = 1000
 
@@ -79,6 +95,8 @@ func show_death_screen():
 	music.stop()
 
 func show_win_screen():
+	sfx_safe.play()
+	sfx_wind.play()
 	ui_fade.play("Win")
 	ui_fade.seek(0)
 	var buttons : int
@@ -99,6 +117,7 @@ func show_win_screen():
 
 
 func _on_continue_button_button_down() -> void:
+	sfx_menu_button.play()
 	game.current_level += 1
 	game.current_threats.append(selected_threat)
 	if selected_threat == 7:
@@ -141,6 +160,10 @@ func level_started():
 	glitch_message.scale = Vector2()
 	glitch_message_show = true
 	glitch_message_timer.start()
+	sfx_warning.play()
 
 func _on_glitch_message_timer_timeout() -> void:
 	glitch_message_show = false
+
+func set_noise_fade(value : float):
+	target_noise_alp = value

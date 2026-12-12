@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dfg1l4hbboiqs" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Texture2D" uid="uid://bv0n4oxhxlhws" path="res://assets/Micro Manager Title.png" id="2_ekxnf"]
+[ext_resource type="AudioStream" uid="uid://xvxcxuf83u2v" path="res://assets/audio/click.wav" id="3_bqqt6"]
 
 [sub_resource type="Animation" id="Animation_l6cm7"]
 resource_name = "Main Menu"
@@ -134,6 +135,10 @@ text = "EXIT"
 [node name="Main Menu Animation" type="AnimationPlayer" parent="." unique_id=316714865]
 libraries/ = SubResource("AnimationLibrary_bqqt6")
 autoplay = &"Main Menu"
+
+[node name="Sfx Menu Button" type="AudioStreamPlayer" parent="." unique_id=798386203]
+stream = ExtResource("3_bqqt6")
+volume_db = -3.296
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

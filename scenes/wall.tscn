@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b0m2sbixp8rd3" path="res://scripts/wall.gd" id="1_2ktk7"]
 [ext_resource type="Texture2D" uid="uid://cjp6n1wlfbbod" path="res://assets/The Glitch.png" id="2_2ktk7"]
 [ext_resource type="Shader" uid="uid://cpoh4u8m17e18" path="res://shaders/wall.gdshader" id="2_e00m8"]
+[ext_resource type="AudioStream" uid="uid://ml1ltughhtwr" path="res://assets/audio/Noise.wav" id="4_tdtm6"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s7oqe"]
 normal = Vector2(1, 0)
@@ -57,5 +58,9 @@ scale = Vector2(3, 18)
 sprite_frames = SubResource("SpriteFrames_s7oqe")
 animation = &"Moving"
 autoplay = "Moving"
+
+[node name="Noise" type="AudioStreamPlayer" parent="." unique_id=846715441]
+stream = ExtResource("4_tdtm6")
+autoplay = true
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
