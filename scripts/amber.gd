@@ -44,19 +44,19 @@ func _process(delta: float) -> void:
 		if not port_hover:
 			amber_ray.visible = true
 			amber_spark.visible = true
-			set_ray_pos()
+			set_ray_pos(delta)
 			amber_spark.rotate(delta * 3)
 			if energy:
-				amber_ray.width += (7 - amber_ray.width)/20
-				amber_spark.scale += (Vector2.ONE * 3.0 - amber_spark.scale) / 30
+				amber_ray.width += (7 - amber_ray.width)/20 * delta * 120
+				amber_spark.scale += (Vector2.ONE * 3.0 - amber_spark.scale) / 30 * delta * 120
 			else:
-				power_down_ray()
+				power_down_ray(delta)
 			
 			if Input.is_action_just_pressed("Interact"):
 				shoot()
 		else:
-			power_down_ray()
-			set_ray_pos()
+			power_down_ray(delta)
+			set_ray_pos(delta)
 	else:
 		amber_ray.visible = false
 		amber_spark.visible = false
@@ -90,15 +90,15 @@ func _process(delta: float) -> void:
 		sfx_connect.play()
 		time_to_charge = 1.0
 	
-	position += (target_pos - position) / 8
+	position += (target_pos - position) / 8 * delta * 120
 	visuals.scale += ((Vector2.ONE * target_size) - visuals.scale) / 8
 	if enabled:
-		entire_scale += (1 - entire_scale) / 20
+		entire_scale += (1 - entire_scale) / 20 * delta * 120
 		visible = true
 		port_sprite.visible = true
 	else:
 		if entire_scale > 0:
-			entire_scale += (entire_scale - 1.05) / 20
+			entire_scale += (entire_scale - 1.05) / 20 * delta * 120
 		else:
 			entire_scale = 0.0
 			visible = false
@@ -149,13 +149,13 @@ func just_shot():
 	else:
 		return false 
 
-func set_ray_pos():
+func set_ray_pos(delta):
 	amber_spark.position = mouse_pos - position
 	var ray_points := amber_ray.points
 	ray_points[1] = mouse_pos - position
 	amber_ray.points = ray_points
-	amber_ray.default_color.s += (0.85 - amber_ray.default_color.s)/20
+	amber_ray.default_color.s += (0.85 - amber_ray.default_color.s)/20 * delta * 120
 
-func power_down_ray():
-	amber_ray.width += (0 - amber_ray.width)/20
-	amber_spark.scale += (- amber_spark.scale) / 30
+func power_down_ray(delta : float):
+	amber_ray.width += (0 - amber_ray.width)/20 * delta * 120
+	amber_spark.scale += (- amber_spark.scale) / 30 * delta * 120

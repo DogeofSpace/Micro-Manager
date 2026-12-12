@@ -56,11 +56,11 @@ func _process(delta: float) -> void:
 		set_to_leave = true
 	
 	if not set_to_leave:
-		scale += (Vector2.ONE - scale) /20
-		rotation_degrees += rotation_degrees/-20
+		scale += (Vector2.ONE - scale) /20 * delta * 120
+		rotation_degrees += rotation_degrees/-20 * delta * 120
 	elif removal_delay == 0.0:
-		scale += (scale - Vector2.ONE * 1.01) /20
-		rotation_degrees += (rotation_degrees + 5)/20
+		scale += (scale - Vector2.ONE * 1.01) /20 * delta * 120
+		rotation_degrees += (rotation_degrees + 5)/20 * delta * 120
 		if scale.x <= 0:
 			visible = false
 			scale = Vector2()

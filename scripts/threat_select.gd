@@ -31,11 +31,11 @@ func _ready() -> void:
 		self.queue_free()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if not disappearing:
-		current_size += (target_size - current_size)/30
+		current_size += (target_size - current_size)/30 * delta * 120
 	else:
-		current_size += (current_size - (target_size + 0.1))/30
+		current_size += (current_size - (target_size + 0.1))/30 * delta * 120
 		if current_size <= 0.0:
 			self.queue_free()
 	custom_minimum_size = 150 * Vector2.ONE * current_size

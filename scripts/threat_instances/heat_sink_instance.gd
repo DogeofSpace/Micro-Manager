@@ -38,10 +38,10 @@ func _process(delta: float) -> void:
 	
 	visuals.scale = Vector2.ONE * sprite_scale
 	if not set_to_leave:
-		sprite_scale += (1 - sprite_scale) /20
+		sprite_scale += (1 - sprite_scale) /20 * delta * 120
 		arrow_pivot.rotation_degrees +=  (time_since_pull * 4.5 - arrow_pivot.rotation_degrees)/8
 	elif removal_delay == 0.0:
-		sprite_scale += (sprite_scale - 1.01) /20
+		sprite_scale += (sprite_scale - 1.01) /20 * delta * 120
 		arrow_pivot.rotation_degrees += 10
 		if sprite_scale <= 0:
 			visuals.visible = false

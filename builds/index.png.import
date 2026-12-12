@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hoo5xo6x2bxt"
-path="res://.godot/imported/Lil Guy.png-cde55f7fcff5a215038610c61d76280e.ctex"
+uid="uid://dnrf13ahlbsc"
+path="res://.godot/imported/index.png-917645f878b7eae3bd8162743181f2e0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Lil Guy.png"
-dest_files=["res://.godot/imported/Lil Guy.png-cde55f7fcff5a215038610c61d76280e.ctex"]
+source_file="res://builds/index.png"
+dest_files=["res://.godot/imported/index.png-917645f878b7eae3bd8162743181f2e0.ctex"]
 
 [params]
 

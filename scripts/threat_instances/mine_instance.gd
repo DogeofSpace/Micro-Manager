@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 	
 	rotate(rot_vel*delta)
 	rot_vel *= pow(0.4, delta)
-	position += (end_pos - position) / 30
+	position += (end_pos - position) / 30 * delta * 120
 	
 	if not threats.get_meta("Enabled"):
 		vanish_in_a_puff_of_smoke()

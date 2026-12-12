@@ -16,9 +16,9 @@ func _physics_process(delta: float) -> void:
 	var dist_to_player := player.global_position.x - global_position.x
 	var move : float = max(pow(abs(dist_to_player) / 32, 0.7), 2)
 	if get_parent().get_meta("Enabled") == 1 or continue_override:
-		global_position.x += move
+		global_position.x += move * delta * 60
 	elif not player.control:
-		global_position.x -= move
+		global_position.x -= move * delta * 60
 	vert_offset += delta / 2
 	animated_sprite.material.set_shader_parameter("offset", vert_offset)
 	if dist_to_player > 0:

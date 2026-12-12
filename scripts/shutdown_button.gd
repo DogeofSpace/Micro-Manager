@@ -9,8 +9,8 @@ extends Node2D
 func _ready() -> void:
 	scale = Vector2()
 
-func _process(_delta: float) -> void:
-	scale += (Vector2.ONE - scale) /20
+func _process(delta: float) -> void:
+	scale += (Vector2.ONE - scale) /20 * delta * 120
 	position = screen_size / 2 + Vector2(0, 150)
 
 

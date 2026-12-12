@@ -40,10 +40,10 @@ func _ready() -> void:
 	noise_overlay.modulate.a = 0
 	death_ui.visible = false
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	noise_overlay.texture.noise.seed += 1
-	noise_overlay.modulate.a += (target_noise_alp / 3 - noise_overlay.modulate.a)/50
-	overlay_alp += (int(overlay)/3.0 - overlay_alp)/50
+	noise_overlay.modulate.a += (target_noise_alp / 3 - noise_overlay.modulate.a)/50 * delta * 120
+	overlay_alp += (int(overlay)/3.0 - overlay_alp)/50 * delta * 120
 	dark_overlay.color.a = overlay_alp
 	light_overlay.color.a *= 0.99
 	if overlay:
@@ -60,9 +60,9 @@ func _process(_delta: float) -> void:
 	
 	if glitch_message_show:
 		glitch_message.visible = true
-		glitch_message.scale += (Vector2.ONE * 0.8 - glitch_message.scale) / 15
+		glitch_message.scale += (Vector2.ONE * 0.8 - glitch_message.scale) / 15 * delta * 120
 	elif glitch_message.visible:
-		glitch_message.scale += (glitch_message.scale - Vector2.ONE * 0.8 * 1.05) / 15
+		glitch_message.scale += (glitch_message.scale - Vector2.ONE * 0.8 * 1.05) / 15 * delta * 120
 		if glitch_message.scale.x <= 0:
 			glitch_message.scale = Vector2()
 			glitch_message.visible = false

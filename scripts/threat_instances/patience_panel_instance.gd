@@ -32,11 +32,11 @@ func _process(delta: float) -> void:
 		sfx_now.stop()
 	
 	if not set_to_leave:
-		position.y += (60 - position.y)/20
+		position.y += (60 - position.y)/20 * delta * 120
 		if animated_sprite.animation == "Countdown" and not animated_sprite.is_playing() and activated:
 			kill()
 	elif removal_delay == 0.0:
-		position.y += (position.y - 61)/20
+		position.y += (position.y - 63)/20 * delta * 120
 		if position.y < -200:
 			self.queue_free()
 	else:

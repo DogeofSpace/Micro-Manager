@@ -55,9 +55,9 @@ func _process(delta: float) -> void:
 		set_to_leave = true
 	
 	if not set_to_leave:
-		position.y += ((screen_size.y) - position.y)/20
+		position.y += ((screen_size.y) - position.y)/20 * delta * 120
 	elif removal_delay == 0.0:
-		position.y += (position.y - (screen_size.y-2))/20
+		position.y += (position.y - (screen_size.y-2))/20 * delta * 120
 		if position.y > screen_size.y + 200:
 			self.queue_free()
 	else:

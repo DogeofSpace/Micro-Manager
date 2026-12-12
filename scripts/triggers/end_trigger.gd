@@ -19,6 +19,6 @@ func _on_body_entered(_body: Node2D) -> void:
 	menu_music.stop()
 	music.stop()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if triggered:
-		player.approach_x(global_position.x)
+		player.approach_x(global_position.x, delta)
