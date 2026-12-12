@@ -8,6 +8,15 @@ extends Node2D
 @onready var base: Sprite2D = $Base
 @onready var wrong_flash: AnimatedSprite2D = $WrongFlash
 
+@onready var button_sfx := [
+	$"Sfx Button 1",
+	$"Sfx Button 2",
+	$"Sfx Button 3",
+]
+
+@onready var sfx_whoosh: AudioStreamPlayer = $"Sfx Whoosh"
+@onready var sfx_fail: AudioStreamPlayer = $"Sfx Fail"
+
 @onready var buttons := [
 	$Button1,
 	$Button2,
@@ -29,6 +38,7 @@ var button_illumination := [
 ]
 
 func _ready() -> void:
+	sfx_whoosh.play()
 	position = Vector2(screen_size.x/2, screen_size.y + 200)
 	base_position = position
 	var not_picked := range(3)
@@ -57,12 +67,15 @@ func _process(delta: float) -> void:
 	if time_elapsed > 1.5 and light_step == 1:
 		light_step = 2
 		button_illumination[sequence[0]] = 0.2
+		button_sfx[sequence[0]].play()
 	if time_elapsed > 2 and light_step == 2:
 		light_step = 3
 		button_illumination[sequence[1]] = 0.2
+		button_sfx[sequence[1]].play()
 	if time_elapsed > 2.5 and light_step == 3:
 		light_step = 4
 		button_illumination[sequence[2]] = 0.2
+		button_sfx[sequence[2]].play()
 	
 	for x in range(3):
 		if button_illumination[x] > 0:
@@ -75,11 +88,14 @@ func _process(delta: float) -> void:
 		if time_elapsed < 7:
 			position_offset = Vector2(randi_range(-10,10), randi_range(-5, 5)) * (time_elapsed - 3) / 5
 		elif not flashing:
+			button_illumination = [0, 0, 0]
 			position_offset = Vector2()
 			wrong_flash.visible = true
+			sfx_fail.play()
 			wrong_flash.play("Flash")
 			flashing = true
 		elif time_elapsed > 8:
+			sfx_fail.stop()
 			wrong_flash.play("Dead")
 			kill()
 			set_to_leave = true
@@ -114,6 +130,7 @@ func respond_to_click(idx : int):
 		if button_illumination[idx] > 0:
 			return
 		button_illumination[idx] = 0.2
+		button_sfx[idx].play()
 		if idx == sequence[sequence_step]:
 			if sequence_step < 2:
 				sequence_step += 1
