@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bss5tevqo0nfk"
-path="res://.godot/imported/blipSelect.wav-b71a7d6200a3187682de893de6a5fddf.sample"
+uid="uid://e5pd57t5d7ov"
+path="res://.godot/imported/Lever Pull.wav-818be4ca9a3aacc56240978c618decdd.sample"
 
 [deps]
 
-source_file="res://assets/audio/blipSelect.wav"
-dest_files=["res://.godot/imported/blipSelect.wav-b71a7d6200a3187682de893de6a5fddf.sample"]
+source_file="res://assets/audio/Lever Pull.wav"
+dest_files=["res://.godot/imported/Lever Pull.wav-818be4ca9a3aacc56240978c618decdd.sample"]
 
 [params]
 

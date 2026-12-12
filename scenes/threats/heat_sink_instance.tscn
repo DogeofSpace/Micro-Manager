@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://dyoi1xuv4otov" path="res://assets/Heat Sink.png" id="1_6g14u"]
 [ext_resource type="Script" uid="uid://dc61tn31kcvw5" path="res://scripts/threat_instances/heat_sink_instance.gd" id="1_ip2j1"]
+[ext_resource type="AudioStream" uid="uid://e5pd57t5d7ov" path="res://assets/audio/Lever Pull.wav" id="3_4fjcq"]
+[ext_resource type="Texture2D" uid="uid://cxyqedk7olgh4" path="res://assets/Smoke.png" id="3_qyvvw"]
+[ext_resource type="AudioStream" uid="uid://uul15snn28md" path="res://assets/audio/Steam.mp3" id="4_ddaub"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7fydh"]
 atlas = ExtResource("1_6g14u")
@@ -41,6 +44,30 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s7oqe"]
 size = Vector2(174, 126)
 
+[sub_resource type="Curve" id="Curve_troyc"]
+_data = [Vector2(0, 1), 0.0, -1.8373859, 0, 0, Vector2(1, 0), -1.0033486, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_7fydh"]
+curve = SubResource("Curve_troyc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s7oqe"]
+particle_flag_disable_z = true
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(-1, -1, 0)
+spread = 40.0
+initial_velocity_min = 500.0
+initial_velocity_max = 700.0
+angular_velocity_min = -100.000015
+angular_velocity_max = 99.999985
+gravity = Vector3(0, 0, 0)
+damping_min = 300.0
+damping_max = 300.0
+scale_min = 3.0
+scale_max = 5.0
+alpha_curve = SubResource("CurveTexture_7fydh")
+
 [node name="Heat Sink Instance" type="Node2D" unique_id=240184676]
 script = ExtResource("1_ip2j1")
 
@@ -67,5 +94,20 @@ animation = &"Idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeverArea" unique_id=421179248]
 position = Vector2(-275, -63)
 shape = SubResource("RectangleShape2D_s7oqe")
+
+[node name="Sfx Lever" type="AudioStreamPlayer" parent="." unique_id=201639762]
+stream = ExtResource("3_4fjcq")
+
+[node name="Sfx Steam" type="AudioStreamPlayer" parent="." unique_id=1255786974]
+stream = ExtResource("4_ddaub")
+
+[node name="Smoke Particles" type="GPUParticles2D" parent="." unique_id=37800713]
+z_index = -5
+emitting = false
+amount = 20
+texture = ExtResource("3_qyvvw")
+one_shot = true
+explosiveness = 0.5
+process_material = SubResource("ParticleProcessMaterial_s7oqe")
 
 [connection signal="input_event" from="LeverArea" to="." method="_on_lever_area_input_event"]

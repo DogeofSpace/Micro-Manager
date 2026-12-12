@@ -7,6 +7,10 @@ extends Node2D
 @onready var ui: Control = $/root/Game/UICanvas/UI
 @onready var arrow_pivot: Node2D = $ArrowPivot
 @onready var lever: AnimatedSprite2D = $Lever
+@onready var smoke_particles: GPUParticles2D = $"Smoke Particles"
+
+@onready var sfx_lever: AudioStreamPlayer = $"Sfx Lever"
+@onready var sfx_steam: AudioStreamPlayer = $"Sfx Steam"
 
 var time_since_pull := 0.0
 var set_to_leave := false
@@ -60,3 +64,6 @@ func kill():
 func _on_lever_area_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
 	if amber.just_shot():
 		time_since_pull = 0.0
+		smoke_particles.emitting = true
+		sfx_lever.play()
+		sfx_steam.play()
