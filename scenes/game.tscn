@@ -699,7 +699,7 @@ scale = Vector2(0.8, 0.8)
 texture = ExtResource("5_kvpfn")
 
 [node name="Glitch Message Timer" type="Timer" parent="UICanvas/UI/CenterContainer/Glitch Message" unique_id=1852757223]
-wait_time = 3.0
+wait_time = 2.5
 
 [node name="UIFade" type="AnimationPlayer" parent="UICanvas/UI" unique_id=1164162352]
 libraries/ = SubResource("AnimationLibrary_iywne")

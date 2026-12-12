@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dpv1d8v7qiaji" path="res://assets/Bunny.png" id="2_qna2e"]
 [ext_resource type="Texture2D" uid="uid://cgm13r01g08vd" path="res://assets/Mine.png" id="2_ufa5x"]
 [ext_resource type="Texture2D" uid="uid://cxyqedk7olgh4" path="res://assets/Smoke.png" id="4_x12n4"]
+[ext_resource type="AudioStream" uid="uid://7oxff24v1fvj" path="res://assets/audio/Whoosh.mp3" id="5_2hc6t"]
+[ext_resource type="AudioStream" uid="uid://w0cwup608f1r" path="res://assets/audio/Mine Beep.wav" id="6_eopow"]
+[ext_resource type="AudioStream" uid="uid://773wm1phwyp0" path="res://assets/audio/Explosion.wav" id="7_jjeff"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eopow"]
 atlas = ExtResource("2_qna2e")
@@ -94,5 +97,19 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_s7oqe")
 
+[node name="Sfx Whoosh" type="AudioStreamPlayer" parent="." unique_id=47097293]
+stream = ExtResource("5_2hc6t")
+volume_db = -10.0
+pitch_scale = 1.5
+
+[node name="Sfx Beep" type="AudioStreamPlayer" parent="." unique_id=2038505287]
+stream = ExtResource("6_eopow")
+volume_db = -10.0
+
+[node name="Sfx Explosion" type="AudioStreamPlayer" parent="." unique_id=975737924]
+stream = ExtResource("7_jjeff")
+volume_db = -10.0
+
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
 [connection signal="finished" from="Smoke Particles" to="." method="_on_smoke_particles_finished"]
+[connection signal="finished" from="Sfx Explosion" to="." method="_on_sfx_explosion_finished"]

@@ -85,6 +85,7 @@ func _on_restart_button_button_down() -> void:
 	available_threats = range(1, 7)
 	game.load_level()
 	player.velocity.y = 1000
+	sfx_wind.play()
 
 func show_death_screen():
 	ui_fade.play("Death")
