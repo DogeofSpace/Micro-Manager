@@ -153,4 +153,4 @@ func set_ray_pos():
 
 func power_down_ray():
 	amber_ray.width += (0 - amber_ray.width)/20
-	amber_spark.scale += (Vector2() - amber_spark.scale) / 30
+	amber_spark.scale += (- amber_spark.scale) / 30

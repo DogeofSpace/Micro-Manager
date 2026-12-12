@@ -35,6 +35,7 @@ var tick_parity := -1
 var button_symbols := []
 
 func _ready() -> void:
+	position = Vector2 (screen_size.x - 100, 100)
 	sfx_ding.play()
 	rotation_degrees = 90
 	scale = Vector2()
@@ -49,7 +50,6 @@ func _ready() -> void:
 		unpicked_symbols.erase(picked_symbol)
 
 func _process(delta: float) -> void:
-	position = Vector2 (screen_size.x - 100, 100)
 	time_elapsed += delta
 	
 	if not threats.get_meta("Enabled"):
@@ -64,6 +64,8 @@ func _process(delta: float) -> void:
 		if scale.x <= 0:
 			visible = false
 			scale = Vector2()
+			if not sfx_toll.playing:
+				self.queue_free()
 	else:
 		removal_delay -= delta
 		removal_delay = max(removal_delay, 0)

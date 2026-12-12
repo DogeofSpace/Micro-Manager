@@ -72,19 +72,21 @@ alpha_curve = SubResource("CurveTexture_7fydh")
 [node name="Heat Sink Instance" type="Node2D" unique_id=240184676]
 script = ExtResource("1_ip2j1")
 
-[node name="Base" type="Sprite2D" parent="." unique_id=630033453]
+[node name="Visuals" type="Node2D" parent="." unique_id=417501697]
+
+[node name="Base" type="Sprite2D" parent="Visuals" unique_id=630033453]
 position = Vector2(-96, -96)
 scale = Vector2(3, 3)
 texture = SubResource("AtlasTexture_7fydh")
 
-[node name="ArrowPivot" type="Node2D" parent="." unique_id=1620523773]
+[node name="ArrowPivot" type="Node2D" parent="Visuals" unique_id=1620523773]
 
-[node name="Arrow" type="Sprite2D" parent="ArrowPivot" unique_id=250477248]
+[node name="Arrow" type="Sprite2D" parent="Visuals/ArrowPivot" unique_id=250477248]
 position = Vector2(-51, 0)
 scale = Vector2(3, 3)
 texture = SubResource("AtlasTexture_troyc")
 
-[node name="Lever" type="AnimatedSprite2D" parent="." unique_id=526470367]
+[node name="Lever" type="AnimatedSprite2D" parent="Visuals" unique_id=526470367]
 position = Vector2(-275, -105)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_s7oqe")
@@ -114,6 +116,14 @@ one_shot = true
 explosiveness = 0.5
 process_material = SubResource("ParticleProcessMaterial_s7oqe")
 
+[node name="Smoke Particles2" type="GPUParticles2D" parent="." unique_id=196093834]
+z_index = -5
+emitting = false
+amount = 20
+texture = ExtResource("3_qyvvw")
+one_shot = true
+explosiveness = 0.5
+process_material = SubResource("ParticleProcessMaterial_s7oqe")
+
 [connection signal="input_event" from="LeverArea" to="." method="_on_lever_area_input_event"]
 [connection signal="finished" from="Sfx Steam Strong" to="." method="_on_sfx_steam_strong_finished"]
-[connection signal="finished" from="Smoke Particles" to="." method="_on_smoke_particles_finished"]

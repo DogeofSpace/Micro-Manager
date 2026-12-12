@@ -13,7 +13,6 @@ extends Node2D
 @onready var sfx_beep: AudioStreamPlayer = $"Sfx Beep"
 @onready var sfx_explosion: AudioStreamPlayer = $"Sfx Explosion"
 
-var start_pos : Vector2
 var end_pos : Vector2
 var rot_vel := randf_range(-1, 1)
 var time_elapsed := 0.0
